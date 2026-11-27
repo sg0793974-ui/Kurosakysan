@@ -1,13 +1,1 @@
-{
-  "name": "Kurosaky Training",
-  "short_name": "Kurosaky",
-  "description": "Treinos em casa, evolução e cronômetro.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0b0b0d",
-  "theme_color": "#111111",
-  "icons": [
-    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
-  ]
-}
+{"name":"Kurosaky Training","short_name":"Kurosaky","start_url":"./","scope":"./","display":"standalone","background_color":"#05070d","theme_color":"#05070d","description":"Disciplina, foco e evolução."}
