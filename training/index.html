@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Kurosaky Training — sua rotina de treinos em casa.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Kurosaky Training</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#17171b;--panel2:#202026;--red:#e53945;--red2:#a91f2b;--text:#f5f5f6;--muted:#a5a5ad;--line:#303038;--green:#42c77a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 18px;background:linear-gradient(135deg,#1d1d22,#09090a);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:1.2px;font-size:21px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:16px 14px 100px}.hero{background:linear-gradient(135deg,#8f1b27,#e53945);padding:18px;border-radius:18px;margin:4px 0 16px}.hero small{opacity:.85}.hero h1{margin:5px 0;font-size:24px}.hero p{margin:0;color:#ffe9eb}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.nav button,.daybtn,.action{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:12px 8px;font-weight:700}.nav button.active,.daybtn.active{background:var(--red);border-color:var(--red)}
+h2{font-size:18px;margin:20px 2px 10px}.muted{color:var(--muted)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.daybtn{padding:10px 2px;font-size:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.exercise{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise input{width:20px;height:20px;accent-color:var(--red);margin-top:2px}.exercise strong{display:block}.exercise small{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#302025;color:#ffb7bd;font-size:11px;font-weight:700}
+button{cursor:pointer}.primary{background:var(--red);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:800;width:100%;margin-top:10px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px}.timer{font-size:42px;font-weight:900;text-align:center;margin:12px}.timerrow{display:flex;gap:8px;justify-content:center}.timerrow button{min-width:82px}
+input[type=number],input[type=text]{width:100%;background:#101014;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;margin:5px 0 10px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel2);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+</style>
+</head>
+<body>
+<header><div class="brand">KUROSAKY<span>●</span> TRAINING</div><div class="tag">SEU TREINAMENTO. SUA EVOLUÇÃO.</div></header>
+<main>
+<section class="hero"><small>ROTINA DE TREINAMENTO EM CASA</small><h1>Treine com propósito.</h1><p>Força • Desenvolvimento muscular • Consistência</p></section>
+<div class="nav">
+<button class="active" data-tab="treino">Treinos</button><button data-tab="progresso">Evolução</button><button data-tab="timer">Cronômetro</button>
+</div>
+<section id="treino">
+<h2>Escolha o dia</h2>
+<div class="days" id="days"></div>
+<div id="workout"></div>
+</section>
+<section id="progresso" class="hidden">
+<h2>Sua evolução</h2>
+<div class="statgrid">
+<div class="stat"><span class="muted">Treinos concluídos</span><b id="doneCount">0</b></div>
+<div class="stat"><span class="muted">Registros</span><b id="logCount">0</b></div>
+</div>
+<div class="card">
+<h3>Registrar desempenho</h3>
+<label>Exercício</label><input id="logExercise" type="text" placeholder="Ex.: Barra fixa pronada">
+<label>Repetições ou carga (anote como preferir)</label><input id="logValue" type="text" placeholder="Ex.: 8 / 8 / 7 repetições">
+<button class="primary" id="saveLog">Salvar registro</button>
+</div>
+<div id="logs"></div>
+</section>
+<section id="timer" class="hidden">
+<h2>Descanso entre séries</h2><p class="muted">Use o cronômetro para controlar suas pausas.</p>
+<div class="timer" id="clock">02:00</div>
+<div class="timerrow"><button class="secondary" data-seconds="60">1 min</button><button class="secondary" data-seconds="120">2 min</button><button class="secondary" data-seconds="180">3 min</button></div>
+<div class="timerrow" style="margin-top:12px"><button class="primary" id="startTimer" style="width:auto">Iniciar</button><button class="secondary" id="resetTimer">Zerar</button></div>
+</section>
+<footer>Treine com técnica, respeite a recuperação e interrompa se sentir dor. Kurosaky Training.</footer>
+</main>
+<script>
+const plans=[
+{name:"Segunda",title:"Treino A — Superior + pernas",type:"Força",items:[
+["Flexão com pés elevados","3 séries • 8–12 repetições"],["Barra fixa pronada","3 séries • 6–10 repetições"],["Agachamento com mochila de 10 kg","3 séries • 10–15 repetições"],["Remada unilateral com mochila","3 séries • 10–12 por lado"],["Elevação de panturrilha","3 séries • 15–20 repetições"],["Dead bug","3 séries • 10 por lado"]]},
+{name:"Terça",title:"Recuperação ativa",type:"Leve",items:[["Caminhada leve","20 minutos"],["Mobilidade dos ombros","Movimentos suaves"],["Mobilidade dos quadris","Movimentos suaves"],["Alongamentos leves","Sem forçar amplitude"]]},
+{name:"Quarta",title:"Treino B — Superior + pernas",type:"Força",items:[
+["Flexão Pike","3 séries • 6–10 repetições"],["Barra fixa supinada","3 séries • 6–10 repetições"],["Afundo com mochila de 10 kg","3 séries • 8–10 por perna"],["Rosca com mochila","3 séries • 10–12 repetições"],["Ponte de glúteos","3 séries • 12–15 repetições"],["Prancha","3 séries • 30–45 segundos"]]},
+{name:"Quinta",title:"Recuperação ativa",type:"Leve",items:[["Caminhada leve","20 minutos"],["Mobilidade da coluna","Movimentos suaves"],["Mobilidade das pernas","Movimentos suaves"],["Alongamentos confortáveis","Sem forçar amplitude"]]},
+{name:"Sexta",title:"Treino C — Corpo inteiro",type:"Força",items:[
+["Flexão tradicional","3 séries • 12–15 repetições"],["Barra fixa pronada","3 séries • 6–10 repetições"],["Agachamento búlgaro","3 séries • 8–10 por perna"],["Remada unilateral com mochila","3 séries • 10–12 por lado"],["Stiff com mochila","3 séries • 10–12 repetições"],["Roda abdominal","2 séries • 6–10 repetições"]]},
+{name:"Sábado",title:"Condicionamento leve",type:"Leve",items:[["Caminhada leve","20–30 minutos"],["Mobilidade geral","Movimentos suaves"],["Alongamentos leves","Sem forçar amplitude"]]},
+{name:"Domingo",title:"Descanso",type:"Recuperação",items:[["Descanso dos exercícios","Priorize sono e recuperação"]]}
+];
+const $=s=>document.querySelector(s);
+let selected=0, seconds=120, interval=null;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function renderDays(){ $("#days").innerHTML=plans.map((p,i)=>`<button class="daybtn ${i===selected?'active':''}" data-day="${i}">${p.name.slice(0,3)}</button>`).join("");}
+function renderWorkout(){
+ const p=plans[selected], done=get("done",{});
+ $("#workout").innerHTML=`<div class="card"><span class="pill">${p.type}</span><h2>${p.title}</h2><p class="muted">${p.items.length} atividades • Marque cada atividade ao concluir</p>${p.items.map((it,i)=>{let key=selected+"-"+i;return `<label class="exercise"><input type="checkbox" data-check="${key}" ${done[key]?'checked':''}><span><strong>${it[0]}</strong><small>${it[1]}</small></span></label>`}).join("")}<button class="primary" id="finish">${done["day"+selected]?"Treino concluído ✓":"Concluir dia"}</button></div>`;
+ document.querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",()=>{let d=get("done",{});d[el.dataset.check]=el.checked;set("done",d)}));
+ $("#finish").onclick=()=>{let d=get("done",{});d["day"+selected]=true;set("done",d);renderWorkout();updateStats()};
+}
+function updateStats(){let d=get("done",{}),logs=get("logs",[]);$("#doneCount").textContent=Object.keys(d).filter(k=>k.startsWith("day")&&d[k]).length;$("#logCount").textContent=logs.length;$("#logs").innerHTML=logs.slice().reverse().map(x=>`<div class="card"><b>${escapeHtml(x.name)}</b><p class="muted">${escapeHtml(x.value)} • ${x.date}</p></div>`).join("")||'<p class="muted">Seus registros aparecerão aqui.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$("#days").addEventListener("click",e=>{if(e.target.dataset.day!==undefined){selected=+e.target.dataset.day;renderDays();renderWorkout()}});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["treino","progresso","timer"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab));updateStats()});
+$("#saveLog").onclick=()=>{let name=$("#logExercise").value.trim(),value=$("#logValue").value.trim();if(!name||!value)return alert("Preencha o exercício e o resultado.");let logs=get("logs",[]);logs.push({name,value,date:new Date().toLocaleDateString("pt-BR")});set("logs",logs);$("#logExercise").value=$("#logValue").value="";updateStats();alert("Registro salvo!")};
+function showTime(){let m=Math.floor(seconds/60),s=seconds%60;$("#clock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+document.querySelectorAll("[data-seconds]").forEach(b=>b.onclick=()=>{clearInterval(interval);interval=null;seconds=+b.dataset.seconds;showTime()});
+$("#startTimer").onclick=()=>{if(interval){clearInterval(interval);interval=null;$("#startTimer").textContent="Continuar";return}$("#startTimer").textContent="Pausar";interval=setInterval(()=>{if(seconds>0){seconds--;showTime()}else{clearInterval(interval);interval=null;$("#startTimer").textContent="Iniciar";if(navigator.vibrate)navigator.vibrate([200,100,200]);alert("Descanso concluído!")}},1000)};
+$("#resetTimer").onclick=()=>{clearInterval(interval);interval=null;seconds=120;showTime();$("#startTimer").textContent="Iniciar"};
+renderDays();renderWorkout();updateStats();showTime();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script>
+</body></html>
