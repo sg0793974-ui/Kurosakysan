@@ -1,91 +1,311 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05070d"><meta name="description" content="Kurosaky Training — disciplina, foco e evolução.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>Kurosaky Training</title>
-<style>
-:root{--bg:#05070d;--panel:#0b1220;--panel2:#101a2d;--blue:#087cff;--cyan:#24b8ff;--muted:#91a1b8;--white:#f4f8ff;--line:#19365c;--glow:0 0 22px #087cff35}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#063b86 0,transparent 36%),radial-gradient(ellipse at 0 45%,#071b38 0,transparent 34%),var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer} .app{max-width:560px;margin:auto;min-height:100vh;padding-bottom:88px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px;position:sticky;top:0;background:#05070de8;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid #122747}
-.brand{font-weight:900;letter-spacing:.7px;font-size:18px}.brand span{color:var(--cyan)}.iconbtn{background:#0d1b30;border:1px solid var(--line);border-radius:12px;padding:9px}
-main{padding:16px}.hero{position:relative;overflow:hidden;border:1px solid #15539a;border-radius:22px;min-height:245px;background:linear-gradient(110deg,#050a14 8%,#071b38 62%,#031027);box-shadow:var(--glow);padding:22px}
-.hero:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-52px;top:6px;background:radial-gradient(circle,#087cff7a 0,#0756b755 40%,transparent 70%);filter:blur(5px)}
-.hero:after{content:"影";position:absolute;right:22px;top:0;font-size:170px;font-weight:900;color:#1c8fff18;line-height:1}
-.kicker{font-size:11px;color:#5fc5ff;letter-spacing:2px;font-weight:800}.hero h1{font-size:29px;line-height:1.05;margin:12px 0 8px;max-width:260px;position:relative;z-index:1}.hero p{color:#b5c6dc;max-width:245px;font-size:13px;line-height:1.5;position:relative;z-index:1}.hero .mini-character{position:absolute;right:-5px;bottom:-8px;width:190px;height:245px;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 0 18px #087cff);opacity:.98;z-index:1;pointer-events:none}.hero h1,.hero p,.hero .kicker{max-width:255px}.hero .primary{position:relative;z-index:2;max-width:245px}
-.primary{background:linear-gradient(100deg,#087cff,#0753d7);border:1px solid #35baff;border-radius:14px;padding:14px 16px;font-weight:850;box-shadow:0 5px 22px #087cff40;width:100%;margin-top:12px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat,.tile,.card{background:linear-gradient(145deg,#0d192b,#080e19);border:1px solid var(--line);border-radius:16px;padding:13px}.stat b{display:block;font-size:21px;margin-top:5px}.stat small{font-size:11px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:92px;text-align:left}.tile .emoji{font-size:23px}.tile b{display:block;margin-top:7px;font-size:13px}.tile small{color:var(--muted)}
-.daylist{display:grid;gap:9px}.day{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#0b1422;border:1px solid var(--line);border-radius:14px;padding:12px}.day .dayicon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#082d5b;font-size:21px}.day b{display:block;font-size:13px}.day small{color:var(--muted);font-size:11px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#060b14f2;backdrop-filter:blur(16px);border-top:1px solid #18365c;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:8}
-nav button{background:none;border:0;color:#8393aa;font-size:10px;padding:5px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:#35baff}
-.view{display:none}.view.active{display:block}.exercise{display:flex;gap:12px;align-items:center;margin-bottom:9px}.exercise .art{width:76px;height:70px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 30%,#1264b8,#07162b 68%);display:grid;place-items:center;font-size:33px;border:1px solid #1b5791}.exercise h3{font-size:13px;margin:0 0 4px}.exercise p{font-size:11px;color:var(--muted);margin:0}.tag{display:inline-block;border:1px solid #1c5793;color:#70caff;border-radius:20px;padding:4px 8px;font-size:10px;margin:3px 3px 0 0}
-.progressbar{height:8px;border-radius:9px;background:#17263b;overflow:hidden}.progressbar i{display:block;height:100%;background:linear-gradient(90deg,#087cff,#34c5ff);width:0}
-.checkrow{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #172b46;font-size:13px}.checkrow input{accent-color:#0785ff;width:18px;height:18px}
-.timer{font-size:54px;font-weight:900;text-align:center;color:#eaf6ff;text-shadow:0 0 20px #087cff;margin:18px 0}.timerbuttons{display:flex;gap:9px}.timerbuttons button{flex:1;border:1px solid #1c5793;border-radius:12px;background:#0b1b31;padding:12px}
-.note{border-left:3px solid #168cff;padding:10px 12px;background:#0b1728;color:#b9cbe0;font-size:12px;line-height:1.5;border-radius:0 10px 10px 0}
-input[type=text]{width:100%;background:#081321;border:1px solid var(--line);color:white;border-radius:10px;padding:12px}
-footer{text-align:center;color:#63758e;font-size:10px;padding:18px}
-</style></head>
-<body><div class="app">
-<header><div class="brand">KUROSAKY <span>TRAINING</span></div><button class="iconbtn" onclick="show('perfil')" aria-label="Perfil">⚙</button></header>
-<main>
-<section id="inicio" class="view active">
-<div class="hero"><div class="kicker">DISCIPLINA • FOCO • EVOLUÇÃO</div><h1>Não pare.<br><span style="color:#2daeff">Evolua.</span></h1><p>Um passo de cada vez. Treine com técnica, respeite sua recuperação e mantenha a consistência.</p><img class="mini-character" src="mini-ziel.png" alt="Mini Ziel em estilo anime, com dreadlocks pretos e pontas douradas"><button class="primary" onclick="show('treinos')">▶ VER TREINO DE HOJE</button></div>
-<div class="stats"><div class="stat"><small>SESSÕES MARCADAS</small><b id="sessions">0</b><small>nesta semana</small></div><div class="stat"><small>EXERCÍCIOS</small><b id="done">0</b><small>concluídos</small></div><div class="stat"><small>SEQUÊNCIA</small><b id="streak">0</b><small>dias ativos</small></div></div>
-<div class="sectionhead"><h2>Atalhos</h2><span class="muted">KUROSAKY SYSTEM</span></div><div class="grid2">
-<button class="tile" onclick="show('treinos')"><span class="emoji">⚔️</span><b>Minha rotina</b><small>Plano semanal</small></button>
-<button class="tile" onclick="show('exercicios')"><span class="emoji">🏋️</span><b>Exercícios</b><small>Movimentos e técnica</small></button>
-<button class="tile" onclick="show('progresso')"><span class="emoji">📈</span><b>Meu progresso</b><small>Histórico pessoal</small></button>
-<button class="tile" onclick="show('timer')"><span class="emoji">⏱️</span><b>Descanso</b><small>Cronômetro</small></button></div>
-<div class="sectionhead"><h2>Semana de treino</h2><span class="muted">Equilíbrio e recuperação</span></div><div class="daylist" id="weekPreview"></div>
-<div class="note" style="margin-top:14px">Treino bom não é treino até a exaustão. Faça movimentos controlados, pare se sentir dor e priorize sono, alimentação e recuperação.</div>
-</section>
-<section id="treinos" class="view"><div class="sectionhead"><h2>Plano semanal</h2><span class="muted">Corpo inteiro</span></div><p class="muted">Três sessões de força, dias leves de recuperação e um dia de descanso completo.</p><div class="daylist" id="weekFull"></div><div id="dayDetail" class="card" style="margin-top:14px;display:none"></div></section>
-<section id="exercicios" class="view"><div class="sectionhead"><h2>Biblioteca de movimentos</h2><span class="muted">Técnica primeiro</span></div><div id="exerciseList"></div><div class="note">As ilustrações são referências visuais. Use uma superfície firme e estável; confira a fixação da barra antes de cada uso.</div></section>
-<section id="progresso" class="view"><div class="sectionhead"><h2>Meu progresso</h2><span class="muted">Dados salvos neste aparelho</span></div><div class="card"><div class="muted">Exercícios concluídos</div><div style="font-size:34px;font-weight:900;margin:8px 0" id="progressCount">0</div><div class="progressbar"><i id="progressFill"></i></div><p class="muted">Marque os exercícios na sua sessão para acompanhar a consistência.</p></div><div class="sectionhead"><h2>Últimos registros</h2></div><div id="history" class="card muted">Ainda não há sessões concluídas.</div><button class="primary" onclick="resetProgress()">REINICIAR REGISTROS</button></section>
-<section id="timer" class="view"><div class="sectionhead"><h2>Cronômetro de descanso</h2><span class="muted">Use entre séries</span></div><div class="card"><div class="muted" style="text-align:center">TEMPO RESTANTE</div><div class="timer" id="clock">01:30</div><div class="timerbuttons"><button onclick="setTimer(60)">60 s</button><button onclick="setTimer(90)">90 s</button><button onclick="setTimer(120)">120 s</button></div><div class="timerbuttons" style="margin-top:10px"><button onclick="startTimer()">▶ Iniciar</button><button onclick="pauseTimer()">Ⅱ Pausar</button><button onclick="resetTimer()">↺ Zerar</button></div></div></section>
-<section id="perfil" class="view"><div class="sectionhead"><h2>Perfil Kurosaky</h2></div><div class="card"><div style="font-size:28px">👑</div><h2 style="margin:8px 0">Kurosaky●san</h2><p class="muted">Disciplina sempre.</p><label class="muted">Nome no aplicativo</label><input id="username" type="text" value="Kurosaky●san" onchange="saveName()"><p class="muted" style="margin-top:16px">Equipamentos cadastrados</p><div class="tag">Barra fixa de porta</div><div class="tag">Apoios para flexão</div><div class="tag">Roda abdominal</div><div class="tag">Mochilas (carga ajustável)</div></div><div class="note" style="margin-top:12px">Não use automaticamente toda a carga da mochila. Comece sem peso e só adicione resistência leve quando a técnica estiver sólida e um profissional puder avaliar a execução. Não faça exercícios com barra se a fixação estiver instável.</div></section>
-</main><footer>KUROSAKY TRAINING • VERSÃO 2.1 • FEITO PARA EVOLUIR COM SEGURANÇA</footer>
-<nav><button class="active" data-view="inicio" onclick="show('inicio')"><span>⌂</span>Início</button><button data-view="treinos" onclick="show('treinos')"><span>⚔</span>Treinos</button><button data-view="progresso" onclick="show('progresso')"><span>↗</span>Progresso</button><button data-view="perfil" onclick="show('perfil')"><span>♙</span>Perfil</button></nav>
-</div>
-<script>
-const plan=[
-{day:"SEG",name:"Força A — corpo inteiro",kind:"Força moderada",icon:"💪",items:[["Flexão de braço",2,8,12],["Agachamento livre",2,10,15],["Barra fixa assistida ou livre",2,4,8],["Ponte de glúteos",2,10,15],["Dead bug",2,8,10]]},
-{day:"TER",name:"Mobilidade e técnica",kind:"Leve",icon:"🧘",items:[["Mobilidade de ombros",1,8,10],["Mobilidade de quadril",1,8,10],["Bird dog",2,8,10],["Caminhada leve",1,10,20]]},
-{day:"QUA",name:"Força B — corpo inteiro",kind:"Força moderada",icon:"⚡",items:[["Flexão inclinada ou normal",2,8,12],["Afundo curto alternado",2,8,10],["Remada com mochila leve",2,10,12],["Elevação de panturrilha",2,12,15],["Prancha",2,15,30]]},
-{day:"QUI",name:"Recuperação ativa",kind:"Leve",icon:"🌙",items:[["Caminhada confortável",1,10,20],["Alongamento suave",1,5,8],["Respiração tranquila",1,2,3]]},
-{day:"SEX",name:"Força C — corpo inteiro",kind:"Força moderada",icon:"🔥",items:[["Flexão de braço",2,8,12],["Agachamento com pausa",2,10,12],["Barra fixa ou remada",2,4,8],["Stiff sem carga ou mochila leve",2,8,12],["Prancha lateral",2,15,25]]},
-{day:"SÁB",name:"Movimento livre",kind:"Opcional leve",icon:"🚶",items:[["Caminhada, bicicleta ou esporte",1,15,30],["Mobilidade geral",1,5,10]]},
-{day:"DOM",name:"Descanso completo",kind:"Descanso",icon:"🌌",items:[]}
-];
-const exercises=[
-["Flexão de braço","Peito, ombros e tríceps","🤸","Mãos um pouco além dos ombros, corpo alinhado e descida controlada. Use apoio elevado se precisar."],
-["Barra fixa","Costas e braços","🧗","Comece com pegada confortável. Suba sem balançar e desça controlando. Só use se a barra estiver muito bem fixada."],
-["Agachamento livre","Pernas e glúteos","🦵","Pés firmes, joelhos acompanhando a direção dos pés e amplitude confortável."],
-["Remada com mochila leve","Costas","🎒","Incline o tronco com coluna neutra e puxe a mochila em direção ao quadril. Comece com pouca carga."],
-["Ponte de glúteos","Glúteos","🌉","Deitado, pés no chão; eleve o quadril sem arquear excessivamente a lombar."],
-["Dead bug","Core","🛡️","Deitado, mova braço e perna opostos mantendo a lombar estável."],
-["Prancha","Core","🧱","Apoie antebraços e pés ou joelhos; mantenha o corpo alinhado e respire."],
-["Roda abdominal","Core","⭕","Opcional e apenas se já tiver controle do tronco. Faça amplitude curta, sem forçar a lombar; pode pular este exercício."]
-];
-let state=JSON.parse(localStorage.getItem("kt2")||'{"done":[],"history":[],"name":"Kurosaky●san"}');
-function save(){localStorage.setItem("kt2",JSON.stringify(state));renderStats()}
-function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));window.scrollTo(0,0);if(id==="treinos")renderWeek();if(id==="exercicios")renderExercises();if(id==="progresso")renderHistory()}
-function renderStats(){document.getElementById("done").textContent=state.done.length;document.getElementById("progressCount").textContent=state.done.length;document.getElementById("progressFill").style.width=Math.min(100,state.done.length/30*100)+"%";document.getElementById("sessions").textContent=state.history.length;document.getElementById("streak").textContent=state.history.length}
-function renderWeek(){let html=plan.map((p,i)=>`<button class="day" onclick="openDay(${i})"><span class="dayicon">${p.icon}</span><span style="flex:1"><b>${p.day} • ${p.name}</b><small>${p.kind} · ${p.items.length} movimentos</small></span><span>›</span></button>`).join("");document.getElementById("weekFull").innerHTML=html;document.getElementById("weekPreview").innerHTML=plan.slice(0,3).map((p,i)=>`<button class="day" onclick="show('treinos');openDay(${i})"><span class="dayicon">${p.icon}</span><span><b>${p.day} • ${p.name}</b><small>${p.kind}</small></span></button>`).join("")}
-function openDay(i){let p=plan[i],el=document.getElementById("dayDetail");el.style.display="block";el.innerHTML=`<div class="kicker">${p.day} / KUROSAKY PROGRAM</div><h2>${p.name}</h2><p class="muted">${p.kind}</p>${p.items.length?p.items.map((x,j)=>`<label class="checkrow"><input type="checkbox" ${state.done.includes(p.day+j)?'checked':''} onchange="toggleDone('${p.day+j}',this.checked)"><span style="flex:1">${x[0]}<br><small class="muted">${x[1]} séries · ${x[2]}–${x[3]} repetições/segundos</small></span></label>`).join(""):'<p class="muted">Hoje é dia de descanso. Recuperar também faz parte do treino.</p>'}<button class="primary" onclick="finishDay('${p.day}')">MARCAR SESSÃO COMO CONCLUÍDA</button>`;el.scrollIntoView({behavior:"smooth",block:"start"})}
-function toggleDone(id,on){if(on&&!state.done.includes(id))state.done.push(id);if(!on)state.done=state.done.filter(x=>x!==id);save()}
-function finishDay(day){state.history.unshift({day,date:new Date().toLocaleDateString("pt-BR")});state.history=state.history.slice(0,20);save();alert("Sessão registrada! Continue respeitando sua recuperação.");}
-function renderExercises(){document.getElementById("exerciseList").innerHTML=exercises.map(e=>`<div class="card exercise"><div class="art">${e[2]}</div><div><h3>${e[0]}</h3><p>${e[1]}</p><details style="margin-top:6px"><summary class="tag">Ver orientação</summary><p style="margin-top:8px">${e[3]}</p></details></div></div>`).join("")}
-function renderHistory(){document.getElementById("history").innerHTML=state.history.length?state.history.map(x=>`<p>✓ ${x.day} — ${x.date}</p>`).join(""):"Ainda não há sessões concluídas."}
-function resetProgress(){if(confirm("Apagar seus registros deste aparelho?")){state.done=[];state.history=[];save();renderHistory()}}
-function saveName(){state.name=document.getElementById("username").value;save()}
-let remain=90,interval=null;function paint(){document.getElementById("clock").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}
-function setTimer(s){pauseTimer();remain=s;paint()}function startTimer(){if(interval)return;interval=setInterval(()=>{if(remain>0){remain--;paint()}else{pauseTimer();if(navigator.vibrate)navigator.vibrate([200,100,200]);alert("Descanso concluído!")}},1000)}function pauseTimer(){clearInterval(interval);interval=null}function resetTimer(){pauseTimer();remain=90;paint()}
-document.getElementById("username").value=state.name;renderWeek();renderExercises();renderStats();renderHistory();paint();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="CHRISTOS — Palavra, sabedoria e fé.">
+  <title>CHRISTOS — Palavra e Sabedoria</title>
+  <style>
+    :root {
+      --bg:#080807; --panel:#11110f; --panel2:#171611;
+      --gold:#c9a45c; --gold-light:#e8ce91; --muted:#aaa397;
+      --line:rgba(201,164,92,.22); --white:#f4f0e7;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--white);
+      background:radial-gradient(ellipse at 50% -15%, #292113 0%, #10100d 35%, var(--bg) 72%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    button { font:inherit; }
+    .app { width:min(100%, 520px); min-height:100vh; margin:auto; padding:22px 18px 105px; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:8px 2px 22px; }
+    .brand { display:flex; align-items:center; gap:11px; }
+    .brand-mark {
+      width:43px; height:43px; display:grid; place-items:center; border:1px solid var(--gold);
+      color:var(--gold-light); font-size:24px; border-radius:50%;
+      box-shadow:0 0 22px rgba(201,164,92,.10);
+    }
+    .brand-name { font-size:20px; letter-spacing:3px; color:var(--gold-light); }
+    .brand-sub { font:9px Arial,sans-serif; letter-spacing:2px; color:var(--muted); margin-top:4px; }
+    .header-date { color:var(--muted); font:11px Arial,sans-serif; text-align:right; line-height:1.6; }
+    .eyebrow { color:var(--gold); font:10px Arial,sans-serif; letter-spacing:2.5px; text-transform:uppercase; }
+    .hero {
+      position:relative; overflow:hidden; padding:27px 23px 25px; border:1px solid var(--line);
+      border-radius:18px; background:linear-gradient(140deg,rgba(201,164,92,.12),rgba(22,20,15,.94) 54%);
+    }
+    .hero:after { content:"✦"; position:absolute; right:22px; top:25px; font-size:66px; color:rgba(201,164,92,.10); }
+    .hero h1 { font-size:31px; font-weight:normal; line-height:1.17; margin:13px 0 9px; max-width:290px; }
+    .hero p { color:#c3bbad; font:13px/1.7 Arial,sans-serif; max-width:290px; margin:0; }
+    .gold-line { width:48px; height:1px; background:var(--gold); margin:20px 0; }
+    .clock-row { display:flex; align-items:end; justify-content:space-between; gap:10px; }
+    .clock { font:32px Arial,sans-serif; letter-spacing:1px; color:var(--gold-light); font-variant-numeric:tabular-nums; }
+    .clock-note { color:var(--muted); font:10px Arial,sans-serif; text-align:right; }
+    .section-head { display:flex; justify-content:space-between; align-items:center; margin:27px 2px 13px; }
+    .section-head h2 { font-size:17px; font-weight:normal; margin:0; }
+    .section-head span { color:var(--muted); font:10px Arial,sans-serif; }
+    .verse {
+      border:1px solid var(--line); border-radius:15px; padding:20px;
+      background:linear-gradient(145deg,#17150f,#10100e);
+    }
+    .verse .reference { color:var(--gold); font:10px Arial,sans-serif; letter-spacing:1.5px; }
+    .verse blockquote { margin:13px 0 10px; font-size:19px; line-height:1.5; color:#eee5d4; }
+    .verse .note { color:var(--muted); font:11px/1.6 Arial,sans-serif; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+    .tile {
+      min-height:112px; padding:16px; text-align:left; color:var(--white);
+      border:1px solid var(--line); border-radius:14px; background:var(--panel);
+      cursor:pointer; transition:.18s ease;
+    }
+    .tile:active { transform:scale(.98); background:var(--panel2); }
+    .tile .symbol { color:var(--gold); font-size:22px; display:block; margin-bottom:12px; }
+    .tile strong { display:block; font-size:15px; font-weight:normal; }
+    .tile small { display:block; color:var(--muted); font:10px Arial,sans-serif; margin-top:5px; line-height:1.4; }
+    .progress-card { padding:17px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .progress-card p { color:var(--muted); font:12px/1.6 Arial,sans-serif; margin:8px 0 0; }
+    .progress-label { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .progress-label strong { color:var(--gold-light); font-size:14px; font-weight:normal; }
+    .progress-label span { color:var(--muted); font:10px Arial,sans-serif; }
+    .bottom-nav {
+      position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,520px);
+      display:grid; grid-template-columns:repeat(5,1fr); gap:4px;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(8,8,7,.96); border-top:1px solid var(--line); backdrop-filter:blur(12px);
+    }
+    .nav-btn { border:0; background:none; color:#8f897e; padding:5px 2px; cursor:pointer; font:10px Arial,sans-serif; }
+    .nav-btn span { display:block; font-size:19px; margin-bottom:5px; }
+    .nav-btn.active { color:var(--gold-light); }
+    .page { display:none; }
+    .page.active { display:block; }
+    .placeholder { margin-top:20px; padding:23px; border:1px solid var(--line); border-radius:15px; background:var(--panel); }
+    .placeholder h2 { color:var(--gold-light); font-weight:normal; }
+    .placeholder p { color:var(--muted); font:13px/1.7 Arial,sans-serif; }
+    .back { color:var(--gold); background:none; border:0; padding:12px 0; cursor:pointer; }
+    .music-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+    .action-btn { border:1px solid var(--gold); border-radius:12px; background:#1a1710; color:var(--gold-light); padding:13px 10px; cursor:pointer; font:12px Arial,sans-serif; }
+    .action-btn.secondary { border-color:var(--line); background:var(--panel); color:var(--white); }
+    .music-list { display:grid; gap:9px; margin-top:14px; }
+    .song { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+    .song-info { min-width:0; flex:1; }
+    .song-info strong { display:block; font-size:13px; font-weight:normal; overflow-wrap:anywhere; }
+    .song-info small { display:block; color:var(--muted); font:10px Arial,sans-serif; margin-top:4px; }
+    .song button { border:0; background:none; color:var(--gold-light); padding:7px; cursor:pointer; font-size:17px; }
+    .player { margin-top:17px; padding:16px; border:1px solid var(--gold); border-radius:15px; background:linear-gradient(145deg,#1d190f,#10100e); }
+    .player-title { color:var(--gold-light); font-size:15px; overflow-wrap:anywhere; }
+    .player audio { width:100%; margin-top:12px; accent-color:var(--gold); }
+    .empty { color:var(--muted); font:12px/1.6 Arial,sans-serif; padding:17px; text-align:center; border:1px dashed var(--line); border-radius:12px; }
+    .field { width:100%; margin-top:8px; padding:12px; color:var(--white); background:#090908; border:1px solid var(--line); border-radius:10px; font:13px Arial,sans-serif; }
+    .form-label { display:block; margin-top:13px; color:var(--muted); font:11px Arial,sans-serif; }
+    .hint { color:var(--muted); font:10px/1.5 Arial,sans-serif; margin-top:10px; }
+    .hidden { display:none !important; }
+    footer { text-align:center; color:#706b61; font:9px Arial,sans-serif; letter-spacing:1.5px; margin-top:28px; }
+    @media (min-width:520px) { .app { padding-top:30px; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">✝</div>
+        <div><div class="brand-name">CHRISTOS</div><div class="brand-sub">PALAVRA E SABEDORIA</div></div>
+      </div>
+      <div class="header-date" id="date">Carregando data…</div>
+    </header>
+
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="eyebrow">Um momento com a Palavra</div>
+        <h1>Alimente sua fé.<br>Fortaleça sua caminhada.</h1>
+        <p>Separe alguns minutos para aprender, refletir e crescer em sabedoria.</p>
+        <div class="gold-line"></div>
+        <div class="clock-row">
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="clock-note">SEU TEMPO DE<br>REFLEXÃO</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Palavra do momento</h2><span>REFLEXÃO DIÁRIA</span></div>
+      <article class="verse">
+        <div class="reference">SALMOS 119:105</div>
+        <blockquote>“A Palavra de Deus é apresentada como uma luz que orienta os passos e ilumina o caminho.”</blockquote>
+        <div class="note">Reflexão em palavras próprias. O texto bíblico integral será incluído após a escolha de uma tradução com direitos de uso verificados.</div>
+      </article>
+
+      <div class="section-head"><h2>Explore o CHRISTOS</h2><span>SEU ESPAÇO DE FÉ</span></div>
+      <div class="grid">
+        <button class="tile" data-page="bible"><span class="symbol">▤</span><strong>Bíblia</strong><small>Livros, capítulos e versículos</small></button>
+        <button class="tile" data-page="dictionary"><span class="symbol">✧</span><strong>Dicionário bíblico</strong><small>Descubra o significado das palavras</small></button>
+        <button class="tile" data-page="quiz"><span class="symbol">❖</span><strong>Perguntas bíblicas</strong><small>Aprenda e teste seus conhecimentos</small></button>
+        <button class="tile" data-page="favorites"><span class="symbol">☆</span><strong>Favoritos</strong><small>Seus versículos e anotações</small></button>
+      </div>
+
+      <div class="section-head"><h2>CHRISTOS Music</h2><span>LOUVORES E MÚSICAS</span></div>
+      <button class="tile" data-page="music" style="width:100%;min-height:82px"><span class="symbol">♫</span><strong>Minha biblioteca musical</strong><small>Adicione músicas do celular ou por links compatíveis</small></button>
+
+      <div class="section-head"><h2>Sua caminhada</h2><span>ACOMPANHAMENTO PESSOAL</span></div>
+      <div class="progress-card">
+        <div class="progress-label"><strong>Constância, um dia de cada vez</strong><span>EM BREVE</span></div>
+        <p>Seu progresso será um registro pessoal de leitura, oração e reflexão — nunca uma medida da sua fé ou da sua proximidade com Deus.</p>
+      </div>
+      <footer>CHRISTOS · PALAVRA · SABEDORIA · FÉ</footer>
+    </section>
+
+    <section class="page" id="bible"><button class="back" data-page="home">← Voltar ao início</button><div class="placeholder"><div class="eyebrow">Leitura</div><h2>Bíblia</h2><p>A estrutura de livros, capítulos, versículos e pesquisa será desenvolvida nesta próxima etapa. Primeiro vamos escolher uma tradução com direitos de uso adequados.</p></div></section>
+    <section class="page" id="dictionary"><button class="back" data-page="home">← Voltar ao início</button><div class="placeholder"><div class="eyebrow">Estudo</div><h2>Dicionário bíblico</h2><p>Esta área receberá busca por palavras, definições simples e referências bíblicas.</p></div></section>
+    <section class="page" id="quiz"><button class="back" data-page="home">← Voltar ao início</button><div class="placeholder"><div class="eyebrow">Aprendizado</div><h2>Perguntas bíblicas</h2><p>Teremos níveis fácil, médio e difícil, com explicações, referências e pontuação de aprendizado.</p></div></section>
+    <section class="page" id="favorites"><button class="back" data-page="home">← Voltar ao início</button><div class="placeholder"><div class="eyebrow">Pessoal</div><h2>Favoritos</h2><p>Em breve você poderá guardar passagens e escrever suas próprias anotações.</p></div></section>
+
+    <section class="page" id="music">
+      <button class="back" data-page="home">← Voltar ao início</button>
+      <div class="placeholder">
+        <div class="eyebrow">CHRISTOS Music</div><h2>Minha biblioteca</h2>
+        <p>Guarde suas músicas e organize seus momentos de louvor.</p>
+        <div class="music-actions">
+          <button class="action-btn" id="chooseFiles">＋ Adicionar arquivos</button>
+          <button class="action-btn secondary" id="showLinkForm">↗ Adicionar link</button>
+        </div>
+        <input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.opus,.flac" multiple class="hidden">
+        <div id="linkForm" class="hidden">
+          <label class="form-label" for="linkTitle">Nome da música</label>
+          <input class="field" id="linkTitle" maxlength="100" placeholder="Ex.: Meu louvor favorito">
+          <label class="form-label" for="linkUrl">Link direto do áudio</label>
+          <input class="field" id="linkUrl" type="url" inputmode="url" placeholder="https://site.com/musica.mp3">
+          <button class="action-btn" id="saveLink" style="width:100%;margin-top:12px">Salvar música</button>
+          <p class="hint">Use um link HTTPS direto para um arquivo de áudio público. Páginas de streaming ou vídeos não funcionam como links diretos de áudio.</p>
+        </div>
+        <div class="section-head"><h2>Suas músicas</h2><span id="songCount">0 FAIXAS</span></div>
+        <div id="musicList" class="music-list"><div class="empty">Nenhuma música adicionada ainda.</div></div>
+        <div class="player">
+          <div class="eyebrow">Tocando agora</div>
+          <div class="player-title" id="nowPlaying">Escolha uma música da biblioteca</div>
+          <audio id="audioPlayer" controls preload="none"></audio>
+        </div>
+        <p class="hint">Arquivos escolhidos ficam guardados neste navegador neste aparelho. Limpar os dados do navegador pode apagá-los; faça cópias dos arquivos originais.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" data-page="home"><span>⌂</span>Início</button>
+    <button class="nav-btn" data-page="bible"><span>▤</span>Bíblia</button>
+    <button class="nav-btn" data-page="quiz"><span>❖</span>Estudo</button>
+    <button class="nav-btn" data-page="favorites"><span>☆</span>Salvos</button>
+    <button class="nav-btn" data-page="music"><span>♫</span>Músicas</button>
+  </nav>
+
+  <script>
+    const clock = document.getElementById('clock');
+    const date = document.getElementById('date');
+    function updateTime() {
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      date.textContent = now.toLocaleDateString('pt-BR', {weekday:'short', day:'2-digit', month:'short'});
+    }
+    updateTime(); setInterval(updateTime, 1000);
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page.id === pageId));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
+      window.scrollTo({top:0, behavior:'smooth'});
+      if (pageId === 'music') renderSongs();
+    }
+    document.querySelectorAll('[data-page]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
+
+    // Biblioteca local: arquivos são armazenados no IndexedDB do próprio navegador.
+    const DB_NAME = 'christos_music_db';
+    const STORE = 'songs';
+    let db;
+    let currentObjectUrl = null;
+    const audio = document.getElementById('audioPlayer');
+    const musicList = document.getElementById('musicList');
+
+    function openMusicDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains(STORE)) database.createObjectStore(STORE, {keyPath:'id', autoIncrement:true});
+        };
+        request.onsuccess = () => { db = request.result; resolve(db); };
+        request.onerror = () => reject(request.error);
+      });
+    }
+    function storeSong(song) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        const req = tx.objectStore(STORE).add(song);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    function getSongs() {
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    function deleteSong(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).delete(Number(id));
+        tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+      });
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+    }
+    async function renderSongs() {
+      if (!db) return;
+      try {
+        const songs = await getSongs();
+        document.getElementById('songCount').textContent = `${songs.length} ${songs.length === 1 ? 'FAIXA' : 'FAIXAS'}`;
+        if (!songs.length) { musicList.innerHTML = '<div class="empty">Nenhuma música adicionada ainda. Use um dos botões acima para começar.</div>'; return; }
+        musicList.innerHTML = songs.map(song => `<div class="song"><div class="song-info"><strong>${escapeHtml(song.name)}</strong><small>${song.kind === 'link' ? 'Link da internet' : 'Arquivo deste aparelho'}</small></div><button type="button" data-play="${song.id}" aria-label="Reproduzir">▶</button><button type="button" data-delete="${song.id}" aria-label="Excluir">×</button></div>`).join('');
+        musicList.querySelectorAll('[data-play]').forEach(button => button.addEventListener('click', () => playSong(Number(button.dataset.play))));
+        musicList.querySelectorAll('[data-delete]').forEach(button => button.addEventListener('click', async () => {
+          if (confirm('Deseja remover esta música da biblioteca?')) { await deleteSong(button.dataset.delete); renderSongs(); }
+        }));
+      } catch (error) { musicList.innerHTML = '<div class="empty">Não foi possível carregar a biblioteca neste navegador.</div>'; }
+    }
+    async function playSong(id) {
+      const song = (await getSongs()).find(item => item.id === id);
+      if (!song) return;
+      if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+      const source = song.kind === 'file' ? (currentObjectUrl = URL.createObjectURL(song.blob)) : song.url;
+      audio.src = source;
+      document.getElementById('nowPlaying').textContent = song.name;
+      audio.play().catch(() => alert('Não foi possível reproduzir este áudio. Verifique sua conexão ou se o link permite reprodução direta.'));
+    }
+
+    document.getElementById('chooseFiles').addEventListener('click', () => document.getElementById('musicFiles').click());
+    document.getElementById('musicFiles').addEventListener('change', async event => {
+      const files = Array.from(event.target.files || []);
+      for (const file of files) {
+        if (!file.type.startsWith('audio/') && !/\.(mp3|m4a|aac|ogg|wav|opus|flac)$/i.test(file.name)) continue;
+        try { await storeSong({name:file.name.replace(/\.[^.]+$/, ''), kind:'file', blob:file, addedAt:Date.now()}); }
+        catch (error) { alert('Não foi possível guardar '+file.name+'. O armazenamento do navegador pode estar cheio.'); }
+      }
+      event.target.value = ''; renderSongs();
+    });
+    document.getElementById('showLinkForm').addEventListener('click', () => document.getElementById('linkForm').classList.toggle('hidden'));
+    document.getElementById('saveLink').addEventListener('click', async () => {
+      const name = document.getElementById('linkTitle').value.trim();
+      const rawUrl = document.getElementById('linkUrl').value.trim();
+      let parsed;
+      try { parsed = new URL(rawUrl); } catch (_) { alert('Digite um endereço de internet válido.'); return; }
+      if (!name || !['https:', 'http:'].includes(parsed.protocol)) { alert('Informe o nome e um link HTTP ou HTTPS válido.'); return; }
+      try {
+        await storeSong({name, kind:'link', url:parsed.href, addedAt:Date.now()});
+        document.getElementById('linkTitle').value = ''; document.getElementById('linkUrl').value = '';
+        document.getElementById('linkForm').classList.add('hidden'); renderSongs();
+      } catch (error) { alert('Não foi possível salvar o link.'); }
+    });
+    openMusicDB().then(renderSongs).catch(() => {
+      musicList.innerHTML = '<div class="empty">O armazenamento musical não está disponível neste navegador. Tente abrir o CHRISTOS pelo endereço HTTPS do GitHub Pages.</div>';
+    });
+    window.addEventListener('beforeunload', () => { if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl); });
+  </script>
+</body>
+</html>
