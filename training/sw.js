@@ -1,1 +1,39 @@
-const CACHE="kurosaky-training-v21";const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg","./mini-ziel.png"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+const CACHE="kurosaky-training-v31";
+const FILES=[
+  "./","./index.html","./manifest.webmanifest","./icon.svg","./mini-ziel.png",
+  "./assets/exercises/10_afundo_reverso.png",
+  "./assets/exercises/11_agachamento_pausa.png",
+  "./assets/exercises/12_ponte_gluteos.png",
+  "./assets/exercises/13_elevacao_panturrilha.png",
+  "./assets/exercises/14_dead_bug.png",
+  "./assets/exercises/15_prancha.png",
+  "./assets/exercises/16_elevacao_joelhos.png",
+  "./assets/exercises/17_prancha_lateral.png",
+  "./assets/exercises/18_roda_abdominal.png",
+  "./assets/exercises/19_flexao_tradicional.png",
+  "./assets/exercises/20_barra_fixa.png",
+  "./assets/exercises/21_flexao_diamante.png",
+  "./assets/exercises/22_barra_supinada.png",
+  "./assets/exercises/23_pike_push_up.png",
+  "./assets/exercises/24_agachamento_pausa_curta.png",
+  "./assets/exercises/25_afundo_reverso.png",
+  "./assets/exercises/26_ponte_gluteos.png",
+  "./assets/exercises/27_elevacao_panturrilha.png",
+  "./assets/exercises/28_caminhada_confortavel.png",
+  "./assets/exercises/29_mobilidade_geral.png",
+  "./assets/exercises/personagem_1_costas_barra.png",
+  "./assets/exercises/personagem_2_barra_frontal.png",
+  "./assets/exercises/personagem_3_mochila.png",
+  "./assets/exercises/personagem_4_remada_invertida.png",
+  "./assets/exercises/personagem_5_agachamento.png"
+];
+self.addEventListener("install",event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener("fetch",event=>{
+  if(event.request.method!=="GET")return;
+  event.respondWith(caches.match(event.request).then(response=>response||fetch(event.request)));
+});
