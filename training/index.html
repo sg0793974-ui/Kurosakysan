@@ -192,4 +192,90 @@ musicAudio.volume=.7;
 musicAudio.addEventListener("ended",()=>document.getElementById("musicMessage").textContent="Música concluída.");
 document.getElementById("username").value=state.name;renderWeek();renderExercises();renderStats();renderHistory();renderProfile();paint();changeVolume(70);
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
-</script></body></html>
+/* KUROSAKY TRAINING — SISTEMA DE ÍCONES SVG */
+(function(){
+  const paths = {
+    settings:'<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/>',
+    dumbbell:'<path d="m6.5 6.5 11 11M4 9l5-5m6 16 5-5M3 7l4-4m10 18 4-4M2 10l8-8m4 20 8-8"/>',
+    book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/>',
+    chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/>',
+    timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>',
+    music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>',
+    sword:'<path d="m14 4 6-2-2 6-9 9-4-4z"/><path d="m5 13-3 3 6 6 3-3"/>',
+    play:'<path d="m7 4 13 8-13 8z"/>',
+    pause:'<path d="M8 5h3v14H8zM15 5h3v14h-3z"/>',
+    stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
+    reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    arrow:'<path d="m9 18 6-6-6-6"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+    bolt:'<path d="m13 2-3 9h7L9 22l3-9H5z"/>',
+    walk:'<circle cx="13" cy="4" r="2"/><path d="m10 22 2-7-3-3 2-5 4 3 3 1M9 12l-5 5m8-2 5 5"/>',
+    moon:'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>',
+    crown:'<path d="m2 8 5 4 5-8 5 8 5-4-2 12H4z"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>'
+  };
+
+  const svg = name =>
+    `<svg class="kt-svg" viewBox="0 0 24 24" aria-hidden="true"><g>${paths[name]||paths.dumbbell}</g></svg>`;
+
+  const icons = {
+    '⚔️':'sword','⚔':'sword','🏋️':'dumbbell','📈':'chart',
+    '⏱️':'timer','🎵':'music','💪':'dumbbell','🧗':'dumbbell',
+    '🦵':'dumbbell','🛡️':'shield','⚡':'bolt','🚶':'walk',
+    '🌌':'moon','🤸':'dumbbell','🔷':'shield','📐':'book',
+    '🔺':'bolt','🎒':'book','↩️':'reset','🦶':'walk',
+    '🌉':'book','🧱':'shield','↔️':'arrow','⭕':'timer',
+    '🧘':'user','⬆️':'arrow','⏸️':'pause','↗️':'chart',
+    '👑':'crown','⌂':'home','♙':'user','▶':'play',
+    'Ⅱ':'pause','■':'stop','↺':'reset','＋':'plus',
+    '⚙':'settings','✓':'check','›':'arrow'
+  };
+
+  const style=document.createElement('style');
+  style.textContent=`
+    .kt-svg{width:22px;height:22px;display:inline-block;vertical-align:middle;
+      flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;
+      stroke-linecap:round;stroke-linejoin:round}
+    .tile .emoji .kt-svg{width:25px;height:25px;color:#45baff}
+    .dayicon .kt-svg{width:23px;height:23px;color:#54c2ff}
+    nav button span .kt-svg{width:21px;height:21px;margin:0 auto 3px}
+    .art-fallback .kt-svg{width:36px;height:36px;color:#8fcfff}
+    .iconbtn .kt-svg{width:20px;height:20px;color:#65caff}
+    .kt-button-icon{margin-right:7px}
+  `;
+  document.head.appendChild(style);
+
+  function replaceIcon(element){
+    if(!element || element.dataset.ktIconDone==='1')return;
+    const original=element.textContent.trim();
+    if(icons[original]){
+      element.innerHTML=svg(icons[original]);
+      element.dataset.ktIconDone='1';
+      return;
+    }
+    const match=original.match(/^(▶|Ⅱ|■|↺|✓|›|＋|⚙)\s*/);
+    if(match){
+      element.innerHTML=svg(icons[match[1]])+
+        `<span>${original.slice(match[0].length)}</span>`;
+      element.dataset.ktIconDone='1';
+    }
+  }
+
+  function scan(){
+    document.querySelectorAll(
+      '.emoji,.dayicon,.art-fallback,nav button span,.iconbtn,'+
+      '.timerbuttons button,.musicrow button,.smallbtn'
+    ).forEach(replaceIcon);
+
+    const crown=document.querySelector('#perfil .card > div:first-child');
+    if(crown && crown.textContent.trim()==='👑')replaceIcon(crown);
+  }
+
+  scan();
+  new MutationObserver(scan).observe(document.body,{
+    childList:true,subtree:true
+  });
+})();</script></body></html>
