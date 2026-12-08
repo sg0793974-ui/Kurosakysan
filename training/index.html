@@ -41,7 +41,13 @@ nav button{background:none;border:0;color:#8393aa;font-size:10px;padding:5px}nav
 .checkrow{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #172b46;font-size:13px}.checkrow input{accent-color:#0785ff;width:18px;height:18px}
 .timer{font-size:54px;font-weight:900;text-align:center;color:#eaf6ff;text-shadow:0 0 20px #087cff;margin:18px 0}.timerbuttons{display:flex;gap:9px}.timerbuttons button{flex:1;border:1px solid #1c5793;border-radius:12px;background:#0b1b31;padding:12px}
 .note{border-left:3px solid #168cff;padding:10px 12px;background:#0b1728;color:#b9cbe0;font-size:12px;line-height:1.5;border-radius:0 10px 10px 0}
-input[type=text]{width:100%;background:#081321;border:1px solid var(--line);color:white;border-radius:10px;padding:12px}
+input[type=text],input[type=number],input[type=date]{width:100%;background:#081321;border:1px solid var(--line);color:white;border-radius:10px;padding:12px}
+.fieldgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px}.field input{min-width:0}
+.smallbtn{background:#0b1b31;border:1px solid #1c5793;border-radius:10px;padding:10px;color:#b9dfff;font-weight:700}
+.statusmsg{display:none;margin-top:12px;padding:12px;border:1px solid #278ee8;border-radius:12px;background:#08254a;color:#d9f1ff;text-align:center;font-weight:800;font-size:13px}
+.historyitem{padding:10px 0;border-bottom:1px solid #172b46;font-size:12px}.historyitem:last-child{border-bottom:0}
+.musicrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.musicrow button{flex:1;min-width:90px}
+input[type=range]{width:100%;accent-color:#168cff}
 footer{text-align:center;color:#63758e;font-size:10px;padding:18px}
 </style></head>
 <body><div class="app">
@@ -54,16 +60,19 @@ footer{text-align:center;color:#63758e;font-size:10px;padding:18px}
 <button class="tile" onclick="show('treinos')"><span class="emoji">⚔️</span><b>Minha rotina</b><small>Plano semanal</small></button>
 <button class="tile" onclick="show('exercicios')"><span class="emoji">🏋️</span><b>Exercícios</b><small>Movimentos e técnica</small></button>
 <button class="tile" onclick="show('progresso')"><span class="emoji">📈</span><b>Meu progresso</b><small>Histórico pessoal</small></button>
-<button class="tile" onclick="show('timer')"><span class="emoji">⏱️</span><b>Descanso</b><small>Cronômetro</small></button></div>
+<button class="tile" onclick="show('timer')"><span class="emoji">⏱️</span><b>Descanso</b><small>Cronômetro</small></button>
+<button class="tile" onclick="show('musica')"><span class="emoji">🎵</span><b>Minha música</b><small>Áudio do celular</small></button>
+</div>
 <div class="sectionhead"><h2>Semana de treino</h2><span class="muted">6 dias de atividade • 1 descanso</span></div><div class="daylist" id="weekPreview"></div>
 <div class="note" style="margin-top:14px">A rotina alterna grupos musculares e dias mais leves. Não treine até a exaustão: técnica, sono e recuperação fazem parte da evolução.</div>
 </section>
 <section id="treinos" class="view"><div class="sectionhead"><h2>Plano semanal</h2><span class="muted">Casa • peso corporal</span></div><p class="muted">Divisão inspirada na musculação, adaptada aos equipamentos de casa. Os dias de core e pernas leves também contam como atividade moderada.</p><div class="daylist" id="weekFull"></div><div id="dayDetail" class="card" style="margin-top:14px;display:none"></div></section>
 <section id="exercicios" class="view"><div class="sectionhead"><h2>Biblioteca de movimentos</h2><span class="muted">Técnica primeiro</span></div><div id="exerciseList"></div><div class="note">As ilustrações foram integradas à biblioteca e aos treinos. Quando não existe uma imagem que corresponda claramente ao movimento, o aplicativo mantém o ícone original. Confira a estabilidade dos apoios e da barra antes de usar.</div></section>
 <section id="progresso" class="view"><div class="sectionhead"><h2>Meu progresso</h2><span class="muted">Dados salvos neste aparelho</span></div><div class="card"><div class="muted">Exercícios concluídos</div><div style="font-size:34px;font-weight:900;margin:8px 0" id="progressCount">0</div><div class="progressbar"><i id="progressFill"></i></div><p class="muted">Marque os exercícios na sua sessão para acompanhar a consistência.</p></div><div class="sectionhead"><h2>Últimos registros</h2></div><div id="history" class="card muted">Ainda não há sessões concluídas.</div><button class="primary" onclick="resetProgress()">REINICIAR TODOS OS REGISTROS</button></section>
-<section id="timer" class="view"><div class="sectionhead"><h2>Cronômetro de descanso</h2><span class="muted">Use entre séries</span></div><div class="card"><div class="muted" style="text-align:center">TEMPO RESTANTE</div><div class="timer" id="clock">01:30</div><div class="timerbuttons"><button onclick="setTimer(60)">60 s</button><button onclick="setTimer(90)">90 s</button><button onclick="setTimer(120)">120 s</button></div><div class="timerbuttons" style="margin-top:10px"><button onclick="startTimer()">▶ Iniciar</button><button onclick="pauseTimer()">Ⅱ Pausar</button><button onclick="resetTimer()">↺ Zerar</button></div></div></section>
-<section id="perfil" class="view"><div class="sectionhead"><h2>Perfil Kurosaky</h2></div><div class="card"><div style="font-size:28px">👑</div><h2 style="margin:8px 0">Kurosaky●san</h2><p class="muted">Disciplina sempre.</p><label class="muted">Nome no aplicativo</label><input id="username" type="text" value="Kurosaky●san" onchange="saveName()"><p class="muted" style="margin-top:16px">Equipamentos cadastrados</p><div class="tag">Barra fixa de porta</div><div class="tag">Apoios para flexão</div><div class="tag">Roda abdominal</div><div class="tag">Mochilas (opcional, carga leve)</div></div><div class="note" style="margin-top:12px">Não é necessário usar mochila com peso para evoluir. Priorize movimentos controlados. Não use a barra se a fixação estiver instável. Se sentir dor, pare o exercício.</div></section>
-</main><footer>KUROSAKY TRAINING • VERSÃO 3.3 • DISCIPLINA E EVOLUÇÃO</footer>
+<section id="timer" class="view"><div class="sectionhead"><h2>Cronômetro de descanso</h2><span class="muted">Use entre séries</span></div><div class="card"><div class="muted" style="text-align:center">TEMPO RESTANTE</div><div class="timer" id="clock">01:30</div><div class="timerbuttons"><button onclick="setTimer(60)">60 s</button><button onclick="setTimer(90)">90 s</button><button onclick="setTimer(120)">120 s</button></div><div class="timerbuttons" style="margin-top:10px"><button onclick="startTimer()">▶ Iniciar</button><button onclick="pauseTimer()">Ⅱ Pausar</button><button onclick="resetTimer()">↺ Zerar</button></div><div id="timerMessage" class="statusmsg" role="status" aria-live="polite">TEMPO ENCERRADO! Seu descanso terminou.</div></div></section>
+<section id="musica" class="view"><div class="sectionhead"><h2>Player de música</h2><span class="muted">Áudio do seu celular</span></div><div class="card"><p class="muted">Escolha um arquivo de áudio salvo no aparelho. O arquivo não é enviado para nenhum servidor.</p><label class="smallbtn" style="display:block;text-align:center;cursor:pointer">＋ ESCOLHER MÚSICA<input id="musicFile" type="file" accept="audio/*" style="display:none" onchange="loadMusic(this)"></label><p id="musicName" class="muted" style="margin:12px 0">Nenhuma música selecionada.</p><audio id="musicAudio" preload="metadata" style="width:100%"></audio><div class="musicrow" style="margin-top:10px"><button class="smallbtn" onclick="playMusic()">▶ Reproduzir</button><button class="smallbtn" onclick="pauseMusic()">Ⅱ Pausar</button><button class="smallbtn" onclick="stopMusic()">■ Parar</button></div><div style="margin-top:16px"><label class="muted" for="musicVolume">Volume: <span id="volumeValue">70%</span></label><input id="musicVolume" type="range" min="0" max="100" value="70" oninput="changeVolume(this.value)"></div><p id="musicMessage" class="muted" aria-live="polite" style="margin-top:12px">Selecione um áudio para começar.</p></div><div class="note" style="margin-top:12px">A música pode continuar enquanto você navega pelas telas do aplicativo. O navegador e o sistema do celular podem interromper a reprodução em segundo plano ou com a tela bloqueada. Se atualizar a página, selecione o arquivo novamente.</div></section>
+<section id="perfil" class="view"><div class="sectionhead"><h2>Perfil Kurosaky</h2></div><div class="card"><div style="font-size:28px">👑</div><h2 style="margin:8px 0">Kurosaky●san</h2><p class="muted">Disciplina sempre.</p><label class="muted">Nome no aplicativo</label><input id="username" type="text" value="Kurosaky●san" onchange="saveName()"><div class="sectionhead"><h2>Dados pessoais</h2><span class="muted">Opcional</span></div><div class="fieldgrid"><div class="field"><label for="age">Idade (anos)</label><input id="age" type="number" min="1" max="120" inputmode="numeric" placeholder="Ex.: 16"></div><div class="field"><label for="weight">Peso (kg)</label><input id="weight" type="number" min="1" max="300" step="0.1" inputmode="decimal" placeholder="kg"></div><div class="field"><label for="height">Altura (cm)</label><input id="height" type="number" min="50" max="250" step="0.1" inputmode="decimal" placeholder="cm"></div></div><button class="primary" onclick="saveProfileData()">SALVAR DADOS</button><div id="profileStatus" class="muted" style="margin-top:9px" aria-live="polite"></div><div class="note" style="margin-top:12px">Esses dados servem para acompanhar informações ao longo do tempo. Peso e altura sozinhos não dizem se um corpo está bom ou ruim. Em adolescentes, a avaliação considera idade, sexo e curvas de crescimento; por isso, este aplicativo não dá nota nem diagnóstico automático.</div><div class="sectionhead"><h2>Histórico de medidas</h2></div><div id="measureHistory" class="card muted">Nenhuma medida salva ainda.</div><button class="secondary" onclick="saveMeasurement()">＋ REGISTRAR MEDIDAS DE HOJE</button><button class="secondary" onclick="clearMeasureHistory()">APAGAR HISTÓRICO DE MEDIDAS</button><p class="muted" style="margin-top:14px">Equipamentos cadastrados</p><div class="tag">Barra fixa de porta</div><div class="tag">Apoios para flexão</div><div class="tag">Roda abdominal</div><div class="tag">Mochilas (opcional, carga leve)</div></div><div class="note" style="margin-top:12px">Não é necessário usar mochila com peso para evoluir. Priorize movimentos controlados. Não use a barra se a fixação estiver instável. Se sentir dor, pare o exercício.</div></section>
+</main><footer>KUROSAKY TRAINING • VERSÃO 3.4 • DISCIPLINA E EVOLUÇÃO</footer>
 <nav><button class="active" data-view="inicio" onclick="show('inicio')"><span>⌂</span>Início</button><button data-view="treinos" onclick="show('treinos')"><span>⚔</span>Treinos</button><button data-view="progresso" onclick="show('progresso')"><span>↗</span>Progresso</button><button data-view="perfil" onclick="show('perfil')"><span>♙</span>Perfil</button></nav>
 </div>
 <script>
@@ -121,133 +130,66 @@ const ART={
 "Remada invertida":[["personagem_4_remada_invertida.png","Remada invertida"]]
 };
 const PLAN_ART={
-"Flexão tradicional":"Flexão tradicional",
-"Flexão diamante (ou mãos próximas)":"Flexão diamante",
-"Pike push-up (amplitude confortável)":"Pike push-up",
-"Pike push-up":"Pike push-up",
-"Barra fixa":"Barra fixa",
-"Barra supinada":"Barra supinada",
-"Remada com mochila leve ou sem carga":"Remada com mochila leve",
-"Agachamento livre":"Agachamento livre",
-"Afundo reverso":"Afundo reverso",
-"Agachamento com pausa":"Agachamento com pausa",
-"Ponte de glúteos":"Ponte de glúteos",
-"Elevação de panturrilha":"Elevação de panturrilha",
-"Dead bug":"Dead bug",
-"Prancha":"Prancha",
-"Elevação de joelhos":"Elevação de joelhos",
-"Prancha lateral":"Prancha lateral",
-"Roda abdominal (opcional, se dominar)":"Roda abdominal",
-"Agachamento com pausa curta":"Agachamento com pausa",
-"Caminhada confortável":"Caminhada confortável",
-"Mobilidade geral":"Mobilidade geral",
-"Barra supinada ou remada leve":"Barra supinada"
+"Flexão tradicional":"Flexão tradicional","Flexão diamante (ou mãos próximas)":"Flexão diamante","Pike push-up (amplitude confortável)":"Pike push-up","Pike push-up":"Pike push-up","Barra fixa":"Barra fixa","Barra supinada":"Barra supinada","Remada com mochila leve ou sem carga":"Remada com mochila leve","Agachamento livre":"Agachamento livre","Afundo reverso":"Afundo reverso","Agachamento com pausa":"Agachamento com pausa","Ponte de glúteos":"Ponte de glúteos","Elevação de panturrilha":"Elevação de panturrilha","Dead bug":"Dead bug","Prancha":"Prancha","Elevação de joelhos":"Elevação de joelhos","Prancha lateral":"Prancha lateral","Roda abdominal (opcional, se dominar)":"Roda abdominal","Agachamento com pausa curta":"Agachamento com pausa","Caminhada confortável":"Caminhada confortável","Mobilidade geral":"Mobilidade geral","Barra supinada ou remada leve":"Barra supinada"
 };
-const PLAN_ICONS={
-"Flexão com pés elevados ou inclinada":"📐",
-"Isometria na barra (opcional)":"🧗"
-};
-function artHTML(key,compact=false){
- const entries=ART[key]||[];
- if(!entries.length)return "";
- return `<div class="art-gallery">${entries.map(([file,label])=>`<figure class="art-frame"><img src="assets/exercises/${file}" alt="${key} — ${label}" loading="lazy" decoding="async"><figcaption>${label}</figcaption></figure>`).join("")}</div>`;
-}
+const PLAN_ICONS={"Flexão com pés elevados ou inclinada":"📐","Isometria na barra (opcional)":"🧗"};
+function artHTML(key,compact=false){const entries=ART[key]||[];if(!entries.length)return "";return `<div class="art-gallery">${entries.map(([file,label])=>`<figure class="art-frame"><img src="assets/exercises/${file}" alt="${key} — ${label}" loading="lazy" decoding="async"><figcaption>${label}</figcaption></figure>`).join("")}</div>`}
 let state;
-try{
- state=JSON.parse(localStorage.getItem("kt2")||'{"done":[],"history":[],"name":"Kurosaky●san"}');
-}catch(e){
- state={done:[],history:[],name:"Kurosaky●san"};
-}
+try{state=JSON.parse(localStorage.getItem("kt2")||'{"done":[],"history":[],"name":"Kurosaky●san"}')}catch(e){state={done:[],history:[],name:"Kurosaky●san"}}
 if(!Array.isArray(state.done))state.done=[];
 if(!Array.isArray(state.history))state.history=[];
 if(!Array.isArray(state.legacyHistory))state.legacyHistory=[];
 if(typeof state.name!=="string")state.name="Kurosaky●san";
-
-// Migração única: recupera os totais informados pelo usuário.
-// Os registros antigos disponíveis ficam arquivados e não são apagados.
+// Preserva os dados existentes. A migração antiga só é aplicada se ainda não foi feita.
 if(state.migrationV33!==true){
- state.archiveSessions=7;
- state.archiveExercises=34;
+ state.archiveSessions=Number.isFinite(state.archiveSessions)?state.archiveSessions:7;
+ state.archiveExercises=Number.isFinite(state.archiveExercises)?state.archiveExercises:34;
  state.legacyHistory=[...state.legacyHistory,...state.history];
  state.history=[];
  state.done=[];
  state.migrationV33=true;
- localStorage.setItem("kt2",JSON.stringify(state));
 }
 if(!Number.isFinite(state.archiveSessions))state.archiveSessions=7;
 if(!Number.isFinite(state.archiveExercises))state.archiveExercises=34;
-
-function localDateKey(){
- const d=new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function displayDate(key){
- const parts=key.split("-");
- return parts.length===3?parts[2]+"/"+parts[1]+"/"+parts[0]:key;
-}
-function currentSessionPrefix(day){
- return localDateKey()+"|"+day+"|";
-}
+if(!state.profile||typeof state.profile!=="object")state.profile={};
+if(!Array.isArray(state.measureHistory))state.measureHistory=[];
+function localDateKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function displayDate(key){const parts=key.split("-");return parts.length===3?parts[2]+"/"+parts[1]+"/"+parts[0]:key}
+function currentSessionPrefix(day){return localDateKey()+"|"+day+"|"}
 function save(){localStorage.setItem("kt2",JSON.stringify(state));renderStats()}
-function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));window.scrollTo(0,0);if(id==="treinos")renderWeek();if(id==="exercicios")renderExercises();if(id==="progresso")renderHistory()}
-function renderStats(){
- const totalExercises=state.archiveExercises+state.done.length;
- const totalSessions=state.archiveSessions+state.history.length;
- document.getElementById("done").textContent=totalExercises;
- document.getElementById("progressCount").textContent=totalExercises;
- document.getElementById("progressFill").style.width=Math.min(100,totalExercises/50*100)+"%";
- document.getElementById("sessions").textContent=totalSessions;
- document.getElementById("streak").textContent=totalSessions;
-}
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));window.scrollTo(0,0);if(id==="treinos")renderWeek();if(id==="exercicios")renderExercises();if(id==="progresso")renderHistory();if(id==="perfil")renderProfile()}
+function renderStats(){const totalExercises=state.archiveExercises+state.done.length;const totalSessions=state.archiveSessions+state.history.length;document.getElementById("done").textContent=totalExercises;document.getElementById("progressCount").textContent=totalExercises;document.getElementById("progressFill").style.width=Math.min(100,totalExercises/50*100)+"%";document.getElementById("sessions").textContent=totalSessions;document.getElementById("streak").textContent=totalSessions}
 function renderWeek(){document.getElementById("weekFull").innerHTML=plan.map((p,i)=>`<button class="day" onclick="openDay(${i})"><span class="dayicon">${p.icon}</span><span style="flex:1"><b>${p.day} • ${p.name}</b><small>${p.kind} · ${p.items.length} movimentos</small></span><span>›</span></button>`).join("");document.getElementById("weekPreview").innerHTML=plan.map((p,i)=>`<button class="day" onclick="show('treinos');openDay(${i})"><span class="dayicon">${p.icon}</span><span><b>${p.day} • ${p.name}</b><small>${p.kind}</small></span></button>`).join("")}
-function openDay(i){
- let p=plan[i],el=document.getElementById("dayDetail");
- const dateKey=localDateKey();
- const prefix=currentSessionPrefix(p.day);
- el.style.display="block";
- el.innerHTML=`<div class="kicker">${p.day} / KUROSAKY PROGRAM</div><h2>${p.name}</h2><p class="muted">${p.kind} · Sessão de ${displayDate(dateKey)}</p>${p.items.length?p.items.map((x,j)=>{const id=prefix+j;const key=PLAN_ART[x[0]];return `<div class="day-exercise"><label class="checkrow"><input type="checkbox" ${state.done.includes(id)?'checked':''} onchange="toggleDone('${id}',this.checked)"><span style="flex:1"><b>${x[0]}</b><br><small class="muted">${x[1]} séries · ${x[2]}</small></span></label>${key?artHTML(key):`<div class="art-fallback">${PLAN_ICONS[x[0]]||'🏋️'}</div>`}</div>`}).join(""):'<p class="muted">Hoje é dia de descanso completo. Recuperar também faz parte da evolução.</p>'}${p.items.length?`<button class="primary" onclick="finishDay('${p.day}')">MARCAR SESSÃO COMO CONCLUÍDA</button><button class="secondary" onclick="resetDay('${p.day}')">↺ APAGAR SOMENTE ESTA SESSÃO (${displayDate(dateKey)})</button>`:''}`;
- el.scrollIntoView({behavior:"smooth",block:"start"});
-}
+function openDay(i){let p=plan[i],el=document.getElementById("dayDetail");const dateKey=localDateKey();const prefix=currentSessionPrefix(p.day);el.style.display="block";el.innerHTML=`<div class="kicker">${p.day} / KUROSAKY PROGRAM</div><h2>${p.name}</h2><p class="muted">${p.kind} · Sessão de ${displayDate(dateKey)}</p>${p.items.length?p.items.map((x,j)=>{const id=prefix+j;const key=PLAN_ART[x[0]];return `<div class="day-exercise"><label class="checkrow"><input type="checkbox" ${state.done.includes(id)?'checked':''} onchange="toggleDone('${id}',this.checked)"><span style="flex:1"><b>${x[0]}</b><br><small class="muted">${x[1]} séries · ${x[2]}</small></span></label>${key?artHTML(key):`<div class="art-fallback">${PLAN_ICONS[x[0]]||'🏋️'}</div>`}</div>`}).join(""):'<p class="muted">Hoje é dia de descanso completo. Recuperar também faz parte da evolução.</p>'}${p.items.length?`<button class="primary" onclick="finishDay('${p.day}')">MARCAR SESSÃO COMO CONCLUÍDA</button><button class="secondary" onclick="resetDay('${p.day}')">↺ APAGAR SOMENTE ESTA SESSÃO (${displayDate(dateKey)})</button>`:''}`;el.scrollIntoView({behavior:"smooth",block:"start"})}
 function toggleDone(id,on){if(on&&!state.done.includes(id))state.done.push(id);if(!on)state.done=state.done.filter(x=>x!==id);save()}
-function finishDay(day){
- const dateKey=localDateKey();
- const prefix=currentSessionPrefix(day);
- const completed=state.done.filter(id=>id.startsWith(prefix)).length;
- if(completed===0){alert("Marque pelo menos um exercício que você realmente realizou antes de registrar a sessão.");return}
- if(state.history.some(item=>item.day===day&&item.dateKey===dateKey)){alert("A sessão deste dia já foi registrada hoje.");return}
- state.history.unshift({day,dateKey,date:displayDate(dateKey),completed});
- state.history=state.history.slice(0,100);
- save();
- renderHistory();
- alert("Sessão registrada! Os exercícios e a sessão foram contabilizados separadamente.");
-}
-function resetDay(day){
- const dateKey=localDateKey();
- const prefix=currentSessionPrefix(day);
- const ok=confirm("Apagar somente o progresso de "+day+" de "+displayDate(dateKey)+"? As sessões de outras datas e os outros dias serão preservados.");
- if(!ok)return;
- state.done=state.done.filter(id=>!id.startsWith(prefix));
- state.history=state.history.filter(item=>!(item.day===day&&item.dateKey===dateKey));
- save();
- renderHistory();
- const idx=plan.findIndex(item=>item.day===day);
- if(idx>=0)openDay(idx);
- alert("Somente a sessão selecionada foi apagada. Você pode recomeçar esse treino.");
-}
+function finishDay(day){const dateKey=localDateKey();const prefix=currentSessionPrefix(day);const completed=state.done.filter(id=>id.startsWith(prefix)).length;if(completed===0){alert("Marque pelo menos um exercício que você realmente realizou antes de registrar a sessão.");return}if(state.history.some(item=>item.day===day&&item.dateKey===dateKey)){alert("A sessão deste dia já foi registrada hoje.");return}state.history.unshift({day,dateKey,date:displayDate(dateKey),completed});state.history=state.history.slice(0,100);save();renderHistory();alert("Sessão registrada! Os exercícios e a sessão foram contabilizados separadamente.")}
+function resetDay(day){const dateKey=localDateKey();const prefix=currentSessionPrefix(day);const ok=confirm("Apagar somente o progresso de "+day+" de "+displayDate(dateKey)+"? As sessões de outras datas e os outros dias serão preservados.");if(!ok)return;state.done=state.done.filter(id=>!id.startsWith(prefix));state.history=state.history.filter(item=>!(item.day===day&&item.dateKey===dateKey));save();renderHistory();const idx=plan.findIndex(item=>item.day===day);if(idx>=0)openDay(idx);alert("Somente a sessão selecionada foi apagada. Você pode recomeçar esse treino.")}
 function renderExercises(){document.getElementById("exerciseList").innerHTML=exercises.map(e=>`<div class="card exercise">${artHTML(e[0])||`<div class="art-fallback">${e[2]}</div>`}<h3>${e[0]}</h3><p>${e[1]}</p><details style="margin-top:8px"><summary class="tag">Ver orientação</summary><p style="margin-top:8px">${e[3]}</p></details></div>`).join("")}
-function renderHistory(){
- const all=[...state.history.map(x=>({...x,old:false})),...state.legacyHistory.map(x=>({...x,old:true}))];
- document.getElementById("history").innerHTML=all.length?all.slice(0,30).map(x=>`<p>✓ ${x.day} — ${x.date||"registro anterior"}${x.completed?` · ${x.completed} exercícios`:''}${x.old?' · anterior':''}</p>`).join(""):"Ainda não há sessões concluídas.";
-}
-function resetProgress(){
- if(confirm("Apagar também os totais anteriores (7 sessões e 34 exercícios), o histórico e todo o progresso atual? Esta ação não pode ser desfeita.")){
-  state.done=[];state.history=[];state.legacyHistory=[];state.archiveSessions=0;state.archiveExercises=0;
-  save();renderHistory();renderWeek();document.getElementById("dayDetail").style.display="none";
- }
-}
+function renderHistory(){const all=[...state.history.map(x=>({...x,old:false})),...state.legacyHistory.map(x=>({...x,old:true}))];document.getElementById("history").innerHTML=all.length?all.slice(0,30).map(x=>`<p>✓ ${x.day} — ${x.date||"registro anterior"}${x.completed?` · ${x.completed} exercícios`:''}${x.old?' · anterior':''}</p>`).join(""):"Ainda não há sessões concluídas."}
+function resetProgress(){if(confirm("Apagar também os totais anteriores (7 sessões e 34 exercícios), o histórico e todo o progresso atual? Esta ação não pode ser desfeita.")){state.done=[];state.history=[];state.legacyHistory=[];state.archiveSessions=0;state.archiveExercises=0;save();renderHistory();renderWeek();document.getElementById("dayDetail").style.display="none"}}
 function saveName(){state.name=document.getElementById("username").value;save()}
-let remain=90,interval=null;function paint(){document.getElementById("clock").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}
-function setTimer(s){pauseTimer();remain=s;paint()}function startTimer(){if(interval)return;interval=setInterval(()=>{if(remain>0){remain--;paint()}else{pauseTimer();if(navigator.vibrate)navigator.vibrate([200,100,200]);alert("Descanso concluído!")}},1000)}function pauseTimer(){clearInterval(interval);interval=null}function resetTimer(){pauseTimer();remain=90;paint()}
-document.getElementById("username").value=state.name;renderWeek();renderExercises();renderStats();renderHistory();paint();
+function renderProfile(){document.getElementById("username").value=state.name||"Kurosaky●san";document.getElementById("age").value=state.profile.age??"";document.getElementById("weight").value=state.profile.weight??"";document.getElementById("height").value=state.profile.height??"";renderMeasureHistory()}
+function readProfileFields(){return {age:document.getElementById("age").value.trim(),weight:document.getElementById("weight").value.trim().replace(",", "."),height:document.getElementById("height").value.trim().replace(",", ".")}}
+function validProfileData(p){if(p.age&&(!Number.isFinite(+p.age)||+p.age<1||+p.age>120))return false;if(p.weight&&(!Number.isFinite(+p.weight)||+p.weight<=0||+p.weight>300))return false;if(p.height&&(!Number.isFinite(+p.height)||+p.height<50||+p.height>250))return false;return true}
+function saveProfileData(){const p=readProfileFields();if(!validProfileData(p)){document.getElementById("profileStatus").textContent="Confira os valores digitados.";return}state.profile=p;save();document.getElementById("profileStatus").textContent="Dados salvos neste aparelho. Nenhuma classificação corporal automática é feita."}
+function saveMeasurement(){const p=readProfileFields();if(!validProfileData(p)){document.getElementById("profileStatus").textContent="Preencha valores válidos antes de registrar.";return}if(!p.age&&!p.weight&&!p.height){document.getElementById("profileStatus").textContent="Informe ao menos um dado para criar o registro.";return}state.profile=p;const today=localDateKey();const last=state.measureHistory[0];if(last&&last.dateKey===today&&last.age===p.age&&last.weight===p.weight&&last.height===p.height){document.getElementById("profileStatus").textContent="Essas mesmas medidas já foram registradas hoje.";return}state.measureHistory.unshift({dateKey:today,date:displayDate(today),...p});state.measureHistory=state.measureHistory.slice(0,100);save();renderMeasureHistory();document.getElementById("profileStatus").textContent="Registro de hoje salvo."}
+function renderMeasureHistory(){const el=document.getElementById("measureHistory");if(!state.measureHistory.length){el.textContent="Nenhuma medida salva ainda.";return}el.innerHTML=state.measureHistory.slice(0,20).map(m=>`<div class="historyitem"><b>${m.date}</b><br>${m.age?`Idade: ${m.age} anos · `:""}${m.weight?`Peso: ${m.weight} kg · `:""}${m.height?`Altura: ${m.height} cm`:""}</div>`).join("")}
+function clearMeasureHistory(){if(!state.measureHistory.length)return;if(confirm("Apagar somente o histórico de medidas? Os outros dados e registros de treino serão mantidos.")){state.measureHistory=[];save();renderMeasureHistory();document.getElementById("profileStatus").textContent="Histórico de medidas apagado."}}
+let remain=90,interval=null;
+function paint(){document.getElementById("clock").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}
+function setTimer(s){pauseTimer();remain=s;document.getElementById("timerMessage").style.display="none";paint()}
+function startTimer(){if(interval||remain===0)return;document.getElementById("timerMessage").style.display="none";interval=setInterval(()=>{if(remain>0){remain--;paint()}if(remain===0){pauseTimer();document.getElementById("timerMessage").style.display="block";if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
+function pauseTimer(){clearInterval(interval);interval=null}
+function resetTimer(){pauseTimer();remain=90;document.getElementById("timerMessage").style.display="none";paint()}
+let musicObjectUrl=null;
+const musicAudio=document.getElementById("musicAudio");
+function loadMusic(input){const file=input.files&&input.files[0];if(!file)return;if(musicObjectUrl)URL.revokeObjectURL(musicObjectUrl);musicObjectUrl=URL.createObjectURL(file);musicAudio.src=musicObjectUrl;musicAudio.load();document.getElementById("musicName").textContent=file.name;document.getElementById("musicMessage").textContent="Áudio carregado. Toque em Reproduzir.";playMusic()}
+function playMusic(){if(!musicAudio.src){document.getElementById("musicMessage").textContent="Escolha um arquivo de áudio primeiro.";return}musicAudio.play().then(()=>{document.getElementById("musicMessage").textContent="Reproduzindo."}).catch(()=>{document.getElementById("musicMessage").textContent="Não foi possível iniciar. Tente tocar em Reproduzir novamente."})}
+function pauseMusic(){musicAudio.pause();document.getElementById("musicMessage").textContent="Pausado."}
+function stopMusic(){musicAudio.pause();musicAudio.currentTime=0;document.getElementById("musicMessage").textContent="Reprodução parada."}
+function changeVolume(value){musicAudio.volume=Number(value)/100;document.getElementById("volumeValue").textContent=value+"%"}
+musicAudio.volume=.7;
+musicAudio.addEventListener("ended",()=>document.getElementById("musicMessage").textContent="Música concluída.");
+document.getElementById("username").value=state.name;renderWeek();renderExercises();renderStats();renderHistory();renderProfile();paint();changeVolume(70);
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
 </script></body></html>
