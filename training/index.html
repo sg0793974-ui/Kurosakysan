@@ -170,12 +170,61 @@ function displayDate(key){const parts=key.split("-");return parts.length===3?par
 function currentSessionPrefix(day){return localDateKey()+"|"+day+"|"}
 function save(){localStorage.setItem("kt2",JSON.stringify(state));renderStats()}
 function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));window.scrollTo(0,0);if(id==="treinos")renderWeek();if(id==="exercicios")renderExercises();if(id==="progresso")renderHistory();if(id==="perfil")renderProfile()}
-function renderStats(){const totalExercises=state.archiveExercises+state.done.length;const totalSessions=state.archiveSessions+state.history.length;document.getElementById("done").textContent=totalExercises;document.getElementById("progressCount").textContent=totalExercises;document.getElementById("progressFill").style.width=Math.min(100,totalExercises/50*100)+"%";document.getElementById("sessions").textContent=totalSessions;document.getElementById("streak").textContent=totalSessions}
+
+// Conta os exercícios arquivados, os exercícios das sessões novas e as marcações ainda abertas.
+// Os registros antigos ficam no arquivo histórico e já estão incluídos nos totais arquivados.
+function renderStats(){
+ const completedInHistory=state.history.reduce((sum,item)=>sum+(Number(item.completed)||0),0);
+ const totalExercises=state.archiveExercises+completedInHistory+state.done.length;
+ const totalSessions=state.archiveSessions+state.history.length;
+ document.getElementById("done").textContent=totalExercises;
+ document.getElementById("progressCount").textContent=totalExercises;
+ document.getElementById("progressFill").style.width=Math.min(100,totalExercises/50*100)+"%";
+ document.getElementById("sessions").textContent=totalSessions;
+ document.getElementById("streak").textContent=totalSessions;
+}
 function renderWeek(){document.getElementById("weekFull").innerHTML=plan.map((p,i)=>`<button class="day" onclick="openDay(${i})"><span class="dayicon">${p.icon}</span><span style="flex:1"><b>${p.day} • ${p.name}</b><small>${p.kind} · ${p.items.length} movimentos</small></span><span>›</span></button>`).join("");document.getElementById("weekPreview").innerHTML=plan.map((p,i)=>`<button class="day" onclick="show('treinos');openDay(${i})"><span class="dayicon">${p.icon}</span><span><b>${p.day} • ${p.name}</b><small>${p.kind}</small></span></button>`).join("")}
 function openDay(i){let p=plan[i],el=document.getElementById("dayDetail");const dateKey=localDateKey();const prefix=currentSessionPrefix(p.day);el.style.display="block";el.innerHTML=`<div class="kicker">${p.day} / KUROSAKY PROGRAM</div><h2>${p.name}</h2><p class="muted">${p.kind} · Sessão de ${displayDate(dateKey)}</p>${p.items.length?p.items.map((x,j)=>{const id=prefix+j;const key=PLAN_ART[x[0]];return `<div class="day-exercise"><label class="checkrow"><input type="checkbox" ${state.done.includes(id)?'checked':''} onchange="toggleDone('${id}',this.checked)"><span style="flex:1"><b>${x[0]}</b><br><small class="muted">${x[1]} séries · ${x[2]}</small></span></label>${key?artHTML(key):`<div class="art-fallback">${PLAN_ICONS[x[0]]||'🏋️'}</div>`}</div>`}).join(""):'<p class="muted">Hoje é dia de descanso completo. Recuperar também faz parte da evolução.</p>'}${p.items.length?`<button class="primary" onclick="finishDay('${p.day}')">MARCAR SESSÃO COMO CONCLUÍDA</button><button class="secondary" onclick="resetDay('${p.day}')">↺ APAGAR SOMENTE ESTA SESSÃO (${displayDate(dateKey)})</button>`:''}`;el.scrollIntoView({behavior:"smooth",block:"start"})}
 function toggleDone(id,on){if(on&&!state.done.includes(id))state.done.push(id);if(!on)state.done=state.done.filter(x=>x!==id);save()}
-function finishDay(day){const dateKey=localDateKey();const prefix=currentSessionPrefix(day);const completed=state.done.filter(id=>id.startsWith(prefix)).length;if(completed===0){alert("Marque pelo menos um exercício que você realmente realizou antes de registrar a sessão.");return}if(state.history.some(item=>item.day===day&&item.dateKey===dateKey)){alert("A sessão deste dia já foi registrada hoje.");return}state.history.unshift({day,dateKey,date:displayDate(dateKey),completed});state.history=state.history.slice(0,100);save();renderHistory();alert("Sessão registrada! Os exercícios e a sessão foram contabilizados separadamente.")}
-function resetDay(day){const dateKey=localDateKey();const prefix=currentSessionPrefix(day);const ok=confirm("Apagar somente o progresso de "+day+" de "+displayDate(dateKey)+"? As sessões de outras datas e os outros dias serão preservados.");if(!ok)return;state.done=state.done.filter(id=>!id.startsWith(prefix));state.history=state.history.filter(item=>!(item.day===day&&item.dateKey===dateKey));save();renderHistory();const idx=plan.findIndex(item=>item.day===day);if(idx>=0)openDay(idx);alert("Somente a sessão selecionada foi apagada. Você pode recomeçar esse treino.")}
+
+// Ao concluir, transfere as marcações para o histórico da sessão e limpa somente as marcações
+// daquele dia/data, evitando que os mesmos exercícios sejam contados duas vezes.
+function finishDay(day){
+ const dateKey=localDateKey();
+ const prefix=currentSessionPrefix(day);
+ if(state.history.some(item=>item.day===day&&item.dateKey===dateKey)){
+  alert("A sessão deste dia já foi registrada hoje.");
+  return;
+ }
+ const completed=state.done.filter(id=>id.startsWith(prefix)).length;
+ if(completed===0){
+  alert("Marque pelo menos um exercício que você realmente realizou antes de registrar a sessão.");
+  return;
+ }
+ state.history.unshift({day,dateKey,date:displayDate(dateKey),completed});
+ state.history=state.history.slice(0,100);
+ state.done=state.done.filter(id=>!id.startsWith(prefix));
+ save();
+ renderHistory();
+ const idx=plan.findIndex(item=>item.day===day);
+ if(idx>=0)openDay(idx);
+ alert("Sessão registrada! Os exercícios concluídos foram contabilizados no histórico.");
+}
+
+// O botão de apagar afeta apenas o dia e a data selecionados.
+function resetDay(day){
+ const dateKey=localDateKey();
+ const prefix=currentSessionPrefix(day);
+ const ok=confirm("Apagar somente o progresso de "+day+" de "+displayDate(dateKey)+"? As sessões de outras datas e os outros dias serão preservados.");
+ if(!ok)return;
+ state.done=state.done.filter(id=>!id.startsWith(prefix));
+ state.history=state.history.filter(item=>!(item.day===day&&item.dateKey===dateKey));
+ save();
+ renderHistory();
+ const idx=plan.findIndex(item=>item.day===day);
+ if(idx>=0)openDay(idx);
+ alert("Somente a sessão selecionada foi apagada. Você pode recomeçar esse treino.");
+}
 function renderExercises(){document.getElementById("exerciseList").innerHTML=exercises.map(e=>`<div class="card exercise">${artHTML(e[0])||`<div class="art-fallback">${e[2]}</div>`}<h3>${e[0]}</h3><p>${e[1]}</p><details style="margin-top:8px"><summary class="tag">Ver orientação</summary><p style="margin-top:8px">${e[3]}</p></details></div>`).join("")}
 function renderHistory(){const all=[...state.history.map(x=>({...x,old:false})),...state.legacyHistory.map(x=>({...x,old:true}))];document.getElementById("history").innerHTML=all.length?all.slice(0,30).map(x=>`<p>✓ ${x.day} — ${x.date||"registro anterior"}${x.completed?` · ${x.completed} exercícios`:''}${x.old?' · anterior':''}</p>`).join(""):"Ainda não há sessões concluídas."}
 function resetProgress(){if(confirm("Apagar também os totais anteriores (7 sessões e 34 exercícios), o histórico e todo o progresso atual? Esta ação não pode ser desfeita.")){state.done=[];state.history=[];state.legacyHistory=[];state.archiveSessions=0;state.archiveExercises=0;save();renderHistory();renderWeek();document.getElementById("dayDetail").style.display="none"}}
@@ -187,10 +236,56 @@ function saveProfileData(){const p=readProfileFields();if(!validProfileData(p)){
 function saveMeasurement(){const p=readProfileFields();if(!validProfileData(p)){document.getElementById("profileStatus").textContent="Preencha valores válidos antes de registrar.";return}if(!p.age&&!p.weight&&!p.height){document.getElementById("profileStatus").textContent="Informe ao menos um dado para criar o registro.";return}state.profile=p;const today=localDateKey();const last=state.measureHistory[0];if(last&&last.dateKey===today&&last.age===p.age&&last.weight===p.weight&&last.height===p.height){document.getElementById("profileStatus").textContent="Essas mesmas medidas já foram registradas hoje.";return}state.measureHistory.unshift({dateKey:today,date:displayDate(today),...p});state.measureHistory=state.measureHistory.slice(0,100);save();renderMeasureHistory();document.getElementById("profileStatus").textContent="Registro de hoje salvo."}
 function renderMeasureHistory(){const el=document.getElementById("measureHistory");if(!state.measureHistory.length){el.textContent="Nenhuma medida salva ainda.";return}el.innerHTML=state.measureHistory.slice(0,20).map(m=>`<div class="historyitem"><b>${m.date}</b><br>${m.age?`Idade: ${m.age} anos · `:""}${m.weight?`Peso: ${m.weight} kg · `:""}${m.height?`Altura: ${m.height} cm`:""}</div>`).join("")}
 function clearMeasureHistory(){if(!state.measureHistory.length)return;if(confirm("Apagar somente o histórico de medidas? Os outros dados e registros de treino serão mantidos.")){state.measureHistory=[];save();renderMeasureHistory();document.getElementById("profileStatus").textContent="Histórico de medidas apagado."}}
+
+// Alarme sonoro do cronômetro: o contexto é preparado no toque em "Iniciar",
+// respeitando a exigência dos navegadores de iniciar áudio após interação do usuário.
+let timerAudioContext=null;
+function prepareTimerAudio(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!timerAudioContext)timerAudioContext=new AudioContextClass();
+  if(timerAudioContext.state==="suspended")timerAudioContext.resume().catch(()=>{});
+ }catch(e){}
+}
+function playTimerAlarm(){
+ if(!timerAudioContext)return;
+ try{
+  const ctx=timerAudioContext;
+  if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+  const start=ctx.currentTime+0.05;
+  [0,0.32,0.64].forEach((offset,index)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   osc.type="sine";
+   osc.frequency.value=index===1?740:880;
+   gain.gain.setValueAtTime(0.0001,start+offset);
+   gain.gain.exponentialRampToValueAtTime(0.22,start+offset+0.025);
+   gain.gain.exponentialRampToValueAtTime(0.0001,start+offset+0.22);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+   osc.start(start+offset);
+   osc.stop(start+offset+0.24);
+  });
+ }catch(e){}
+}
 let remain=90,interval=null;
 function paint(){document.getElementById("clock").textContent=String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")}
 function setTimer(s){pauseTimer();remain=s;document.getElementById("timerMessage").style.display="none";paint()}
-function startTimer(){if(interval||remain===0)return;document.getElementById("timerMessage").style.display="none";interval=setInterval(()=>{if(remain>0){remain--;paint()}if(remain===0){pauseTimer();document.getElementById("timerMessage").style.display="block";if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
+function startTimer(){
+ if(interval||remain===0)return;
+ prepareTimerAudio();
+ document.getElementById("timerMessage").style.display="none";
+ interval=setInterval(()=>{
+  if(remain>0){remain--;paint()}
+  if(remain===0){
+   pauseTimer();
+   document.getElementById("timerMessage").style.display="block";
+   playTimerAlarm();
+   if(navigator.vibrate)navigator.vibrate([200,100,200]);
+  }
+ },1000);
+}
 function pauseTimer(){clearInterval(interval);interval=null}
 function resetTimer(){pauseTimer();remain=90;document.getElementById("timerMessage").style.display="none";paint()}
 let musicObjectUrl=null;
