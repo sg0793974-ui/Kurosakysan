@@ -148,7 +148,19 @@ if(state.migrationV33!==true){
  state.history=[];
  state.done=[];
  state.migrationV33=true;
-}
+}// Recupera o registro de terça-feira.
+if (
+  !state.history.some(x => x.day === "TER" && x.dateKey === "2026-12-01") &&
+  !state.legacyHistory.some(x => x.day === "TER" && x.date === "01/12/2026")
+) {
+  state.legacyHistory.unshift({
+    day: "TER",
+    date: "01/12/2026",
+    dateKey: "2026-12-01",
+    completed: 4
+  });
+  localStorage.setItem("kt2", JSON.stringify(state));
+ }
 if(!Number.isFinite(state.archiveSessions))state.archiveSessions=7;
 if(!Number.isFinite(state.archiveExercises))state.archiveExercises=34;
 if(!state.profile||typeof state.profile!=="object")state.profile={};
