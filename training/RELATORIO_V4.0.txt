@@ -1,0 +1,24 @@
+KUROSAKY TRAINING 4.0 — ATUALIZAÇÃO
+Data: 10/12/2026
+
+ALTERAÇÕES
+- Rotina semanal reorganizada para hipertrofia em casa.
+- Melhor equilíbrio entre movimentos de empurrar e puxar.
+- Inclusão da remada invertida no treino de costas.
+- Distribuição de estímulos de pernas em dois dias.
+- Ombros e core com sessão dedicada.
+- Registro opcional de repetições realizadas, carga utilizada e repetições em reserva por exercício.
+- Dados de desempenho gravados no mesmo armazenamento local kt2.
+- Histórico anterior, perfil, medidas, imagens, biblioteca, cronômetro e música preservados.
+- Service Worker atualizado para kurosaky-training-v40.
+
+PRESERVAÇÃO
+- Chave localStorage kt2 mantida.
+- Inicialização e migração V3.3 mantidas.
+- Dados antigos e histórico legado não foram apagados.
+- Novos registros de desempenho são armazenados em state.performance.
+
+PUBLICAÇÃO
+Substitua o conteúdo da pasta training do repositório pelo conteúdo da pasta training deste ZIP.
+Não apague os dados do site no navegador: o histórico local fica armazenado no aparelho.
+Após o deploy, abra novamente a página e aguarde o Service Worker atualizar o cache.

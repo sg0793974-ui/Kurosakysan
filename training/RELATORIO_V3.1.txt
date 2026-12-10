@@ -1,0 +1,109 @@
+KUROSAKY TRAINING 3.1 — RELATÓRIO DE FINALIZAÇÃO
+Data: 01/12/2026
+
+1. ARQUIVOS RECEBIDOS E INTEGRIDADE
+Os 6 arquivos ZIP enviados foram abertos e passaram no teste de integridade (sem entradas corrompidas):
+- training.zip
+- kurosaky_training_prancha_02_exercicios_10_a_14.zip
+- kurosaky_training_prancha_03_exercicios_15_a_19.zip
+- kurosaky_prancha4_exercicios_20_a_24.zip
+- kurosaky_prancha5_exercicios_25_a_29.zip
+- personagens_recortados.zip
+
+2. CONTAGEM DE IMAGENS
+- 20 ilustrações numeradas (exercícios 10 a 29).
+- 5 personagens recortados individuais.
+- 1 prancha original de referência dentro de personagens_recortados.zip.
+- 1 mini-ziel.png já existente no aplicativo original.
+Total: 27 imagens encontradas considerando a imagem oficial Mini Ziel e a prancha original.
+Ilustrações individuais de exercícios: 25.
+Ilustrações individuais integradas ao aplicativo: 24 de 25.
+Arquivos PNG verificados: nenhum arquivo corrompido.
+Duplicatas binárias exatas: nenhuma.
+
+3. REPETIÇÕES / MOVIMENTOS SEMELHANTES
+Os seguintes pares representam movimentos repetidos entre pranchas, mas não são cópias binárias idênticas:
+- 10_afundo_reverso.png e 25_afundo_reverso.png — afundo reverso em versões visuais diferentes.
+- 11_agachamento_pausa.png e 24_agachamento_pausa_curta.png — agachamento com pausa, incluindo variação de pausa curta.
+- 12_ponte_gluteos.png e 26_ponte_gluteos.png — ponte de glúteos em versões visuais diferentes.
+- 13_elevacao_panturrilha.png e 27_elevacao_panturrilha.png — elevação de panturrilha em versões visuais diferentes.
+- 20_barra_fixa.png e personagem_1_costas_barra.png — perspectiva traseira muito semelhante. A versão recortada foi escolhida para a interface, evitando repetir a mesma vista.
+A imagem personagem_2_barra_frontal.png foi preservada e exibida como perspectiva frontal.
+
+4. EXERCÍCIOS ILUSTRADOS
+- Flexão tradicional — 19_flexao_tradicional.png
+- Flexão diamante — 21_flexao_diamante.png
+- Pike push-up — 23_pike_push_up.png
+- Barra fixa — personagem_1_costas_barra.png (costas) e personagem_2_barra_frontal.png (frente)
+- Barra supinada — 22_barra_supinada.png
+- Remada com mochila — personagem_3_mochila.png
+- Agachamento livre — personagem_5_agachamento.png
+- Afundo reverso — versões 10 e 25
+- Agachamento com pausa — versões 11 e 24
+- Ponte de glúteos — versões 12 e 26
+- Elevação de panturrilha — versões 13 e 27
+- Dead bug — 14_dead_bug.png
+- Prancha — 15_prancha.png
+- Elevação de joelhos — 16_elevacao_joelhos.png
+- Prancha lateral — 17_prancha_lateral.png
+- Roda abdominal — 18_roda_abdominal.png
+- Caminhada confortável — 28_caminhada_confortavel.png
+- Mobilidade geral — 29_mobilidade_geral.png
+- Remada invertida — personagem_4_remada_invertida.png
+
+5. EXERCÍCIOS QUE MANTÊM ÍCONE
+- Flexão inclinada / variação com pés elevados: não havia ilustração específica correspondente.
+- Isometria na barra: não havia ilustração específica correspondente.
+O ícone original do aplicativo foi mantido nesses casos.
+A remada invertida foi adicionada à biblioteca como exercício extra e não foi incluída na rotina semanal.
+
+6. PRESERVAÇÃO DO APLICATIVO
+- Plano semanal original preservado sem alterações.
+- Domingo continua sendo descanso completo.
+- Chave localStorage "kt2" preservada.
+- Inicializador e estrutura de dados existentes preservados; nenhum campo novo foi exigido.
+- Marcação de exercícios, histórico, nome do perfil e cronômetro mantidos.
+- mini-ziel.png original preservado.
+- Não foram adicionadas dependências externas nem imagens remotas.
+
+7. ARQUIVOS
+Modificados:
+- index.html — integração das imagens na biblioteca e nos detalhes dos treinos; cartões responsivos; inclusão dos exercícios extras na biblioteca; versão 3.1.
+- sw.js — nova versão de cache e pré-cache das 25 imagens de exercício.
+
+Adicionados:
+- assets/exercises/ — 25 PNGs de exercícios.
+- assets/source/personagens_imagem_original.png — prancha original de referência.
+- assets/source/previsualizacao_ilustracoes.jpg — prévia visual de todas as 27 imagens.
+- RELATORIO_V3.1.txt — este relatório.
+
+Não modificados:
+- manifest.webmanifest
+- icon.svg
+- mini-ziel.png
+
+8. TESTES REALIZADOS
+Aprovados:
+- Integridade dos 6 ZIPs.
+- Abertura/verificação dos 25 PNGs de exercício.
+- Existência de todos os 24 caminhos de imagem usados pela interface.
+- Sintaxe JavaScript do aplicativo (Node.js).
+- Sintaxe JavaScript do Service Worker (Node.js).
+- Validade JSON do manifesto PWA.
+- Correspondência dos 25 arquivos do pré-cache do Service Worker.
+- Verificação lógica dos 7 dias da rotina.
+- Verificação da biblioteca com 21 exercícios.
+- Verificação da marcação de concluído e permanência da imagem.
+- Verificação da gravação da chave kt2 em teste simulado.
+- Verificação lógica de histórico, perfil e cronômetro.
+- Comparação do plano semanal original: idêntico.
+- Comparação do inicializador de localStorage kt2: idêntico.
+
+LIMITAÇÃO:
+O Chromium disponível no ambiente não concluiu a abertura em modo headless. Portanto, não foi possível executar um teste visual real no navegador, nem confirmar instalação/execução do Service Worker em um aparelho Android. Os testes de lógica foram executados em ambiente JavaScript simulado, e os testes de arquivos/caminhos foram executados diretamente nos arquivos.
+
+9. PUBLICAÇÃO
+No GitHub pelo celular, abra o repositório Kurosakysan, entre na pasta training e substitua o conteúdo dessa pasta pelo conteúdo da pasta training incluída neste ZIP. Preserve todos os arquivos e subpastas. Faça commit das alterações. Não altere arquivos fora de training, configurações do Pages ou workflows. Aguarde o GitHub Actions concluir e abra:
+https://sg073974-ui.github.io/Kurosakysan/training/
+
+Atenção: o cache do Service Worker foi atualizado para kurosaky-training-v31. Após publicar, se o celular mostrar a versão antiga, feche e reabra o app ou limpe apenas o cache do site no navegador; não apague os dados do site, pois isso pode apagar os registros locais kt2.

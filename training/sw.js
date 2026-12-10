@@ -1,4 +1,4 @@
-const CACHE="kurosaky-training-v31";
+const CACHE="kurosaky-training-v40";
 const FILES=[
   "./","./index.html","./manifest.webmanifest","./icon.svg","./mini-ziel.png",
   "./assets/exercises/10_afundo_reverso.png",
