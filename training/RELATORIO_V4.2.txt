@@ -1,0 +1,21 @@
+KUROSAKY TRAINING 4.2 — BONECOS AZUIS 4K
+Data: 10/12/2026
+
+ALTERAÇÕES
+- Atualizadas as 20 ilustrações numeradas dos exercícios (10 a 29).
+- Atualizados também os cinco arquivos auxiliares personagem_1 a personagem_5.
+- Todas as 25 imagens foram exportadas em PNG RGBA com tela de 4096 x 4096 pixels e fundo transparente.
+- As poses foram recortadas das pranchas azuis já aprovadas; variantes do mesmo movimento reutilizam a pose mais próxima.
+- Os arquivos mantêm os mesmos nomes e caminhos usados pelo aplicativo.
+- Service Worker atualizado para kurosaky-training-v42 para renovar o cache.
+
+QUALIDADE
+- Os arquivos têm resolução final de 4K (4096 x 4096). O desenho original das pranchas tem resolução menor e foi ampliado com reamostragem Lanczos e nitidez moderada; portanto, 4K descreve a dimensão final do PNG, não uma geração nativa 4K.
+
+PRESERVAÇÃO
+- Nenhuma rotina, histórico, perfil, medidas ou estrutura de dados foi alterada.
+- A chave de armazenamento local kt2 foi preservada.
+- Nenhum arquivo de configuração do deploy foi alterado.
+
+OBSERVAÇÃO
+- Recomenda-se conferir visualmente os cinco cartões auxiliares e as poses no aparelho antes de publicar.

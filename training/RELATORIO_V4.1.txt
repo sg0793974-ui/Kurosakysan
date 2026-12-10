@@ -1,0 +1,16 @@
+KUROSAKY TRAINING 4.1 — ILUSTRAÇÕES AZUIS
+Data: 10/12/2026
+
+ALTERAÇÕES
+- Substituídas as 20 ilustrações numeradas dos exercícios (10 a 29) por figuras humanoides azuis, com poses específicas.
+- Mantidos os mesmos nomes e caminhos dos arquivos PNG para não alterar a lógica do aplicativo.
+- Mantidos os cinco arquivos personagem_*.png e todos os demais recursos.
+- Service Worker atualizado para kurosaky-training-v41 para forçar a renovação do cache das imagens.
+
+PRESERVAÇÃO
+- Nenhum código de rotina, histórico, perfil, medidas ou armazenamento local kt2 foi alterado.
+- Nenhuma estrutura de dados foi modificada.
+
+OBSERVAÇÃO
+- As ilustrações foram recortadas de uma prancha de 20 poses; algumas poses semelhantes são reutilizadas nos exercícios repetidos (ex.: agachamento, ponte e barra).
+- Recomenda-se conferir visualmente as ilustrações no aparelho antes de publicar a versão final.
